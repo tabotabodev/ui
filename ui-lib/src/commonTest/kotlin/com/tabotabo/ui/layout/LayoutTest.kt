@@ -17,9 +17,17 @@ class DimensionsTest {
     }
 
     @Test
+    fun buttonsAreRounderThanCards() {
+        val dimensions = TabotaboDimensions()
+        assertEquals(32.dp, dimensions.buttonCorner)
+        assertEquals(16.dp, dimensions.cardCorner)
+    }
+
+    @Test
     fun expandedKeepsStrokeAndShapeTokens() {
         val compact = TabotaboDimensions.default(SizeClass.Compact)
         val expanded = TabotaboDimensions.default(SizeClass.Expanded)
+        assertEquals(compact.buttonCorner, expanded.buttonCorner)
         assertEquals(compact.cardCorner, expanded.cardCorner)
         assertEquals(compact.outlineWidth, expanded.outlineWidth)
     }

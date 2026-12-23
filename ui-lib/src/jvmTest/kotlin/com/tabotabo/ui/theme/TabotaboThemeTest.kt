@@ -1,12 +1,15 @@
 package com.tabotabo.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.TestTheme
 import com.tabotabo.ui.button.TabotaboButtonColors
 import com.tabotabo.ui.button.TabotaboButtonDefaults
@@ -14,6 +17,7 @@ import com.tabotabo.ui.color.Hue
 import com.tabotabo.ui.color.HueState
 import com.tabotabo.ui.color.TabotaboColors
 import com.tabotabo.ui.color.tabotaboColors
+import com.tabotabo.ui.layout.TabotaboDimensions
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -70,6 +74,18 @@ class TabotaboThemeTest {
 
         dark = false
         runOnIdle { assertFalse(reported.last().isDark) }
+    }
+
+    @Test
+    fun buttonShapeFollowsTheThemesCornerToken() = runComposeUiTest {
+        var dimensions by mutableStateOf(TabotaboDimensions())
+        lateinit var shape: Shape
+        setContent {
+            TestTheme(dimensions = dimensions) { shape = TabotaboButtonDefaults.Shape }
+        }
+        runOnIdle { assertEquals(RoundedCornerShape(32.dp), shape) }
+        dimensions = TabotaboDimensions(buttonCorner = 4.dp)
+        runOnIdle { assertEquals(RoundedCornerShape(4.dp), shape) }
     }
 
     @Test

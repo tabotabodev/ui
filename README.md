@@ -105,6 +105,8 @@ TabotaboTheme.dimensions  // spacing, corners, strokes, margins
 TabotaboTheme.motion      // animation tokens
 ```
 
+By default, buttons have 32dp corners (`buttonCorner`), and cards and dialogs have 16dp corners (`cardCorner`). Change either for the whole app with `TabotaboTheme(dimensions = TabotaboDimensions(cardCorner = 12.dp))`.
+
 ---
 
 ## API usage

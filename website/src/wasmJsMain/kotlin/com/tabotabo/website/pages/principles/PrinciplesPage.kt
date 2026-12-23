@@ -139,8 +139,8 @@ private fun SurfaceSample() {
     val dimensions = TabotaboTheme.dimensions
     val shape = RoundedCornerShape(dimensions.cardCorner)
     Row(horizontalArrangement = Arrangement.spacedBy(dimensions.spacing.s)) {
-        Box(Modifier.size(width = 56.dp, height = 32.dp).clip(shape).background(colors.surface).border(dimensions.outlineWidth, colors.outline, shape))
-        Box(Modifier.size(width = 56.dp, height = 32.dp).clip(shape).background(colors.surface).border(dimensions.highlightOutlineWidth, colors.primary, shape))
+        Box(Modifier.size(width = 72.dp, height = 48.dp).clip(shape).background(colors.surface).border(dimensions.outlineWidth, colors.outline, shape))
+        Box(Modifier.size(width = 72.dp, height = 48.dp).clip(shape).background(colors.surface).border(dimensions.highlightOutlineWidth, colors.primary, shape))
     }
 }
 

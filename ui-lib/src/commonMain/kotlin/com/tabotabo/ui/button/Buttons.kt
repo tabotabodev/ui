@@ -30,6 +30,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -140,8 +141,9 @@ public object TabotaboButtonDefaults {
         )
     }
 
-    /** Button corner shape. */
-    public val Shape: Shape = RoundedCornerShape(12.dp)
+    /** Button corner shape, from the theme's `buttonCorner`. */
+    public val Shape: Shape
+        @Composable @ReadOnlyComposable get() = RoundedCornerShape(TabotaboTheme.dimensions.buttonCorner)
 
     /** Outline width. */
     public val BorderWidth: Dp = 1.5.dp

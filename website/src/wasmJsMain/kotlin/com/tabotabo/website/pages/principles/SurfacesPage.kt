@@ -60,6 +60,7 @@ internal fun SurfacesPage(hueState: HueState) {
         PillsSection(hueState)
         DialogsSection(hueState)
         SheetsSection(hueState)
+        CornersSection()
         InteractionSection()
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.xl))
     }
@@ -71,7 +72,7 @@ internal fun SurfacesPage(hueState: HueState) {
 private fun CardsSection(hueState: HueState) {
     SubSection(title = { FocusedText("Cards") }) {
         Paragraph {
-            +"A card is the surface color with a 1.5dp outline and 12dp corners. Highlighting one turns the "
+            +"A card is the surface color with a 1.5dp outline and 16dp corners. Highlighting one turns the "
             +"outline primary and makes it slightly thicker."
         }
         SpecTable(
@@ -124,7 +125,7 @@ private fun ButtonsSection(hueState: HueState) {
         SpecTable(
             headers = listOf("Size", "Value"),
             rows = listOf(
-                listOf("Corners", "12dp"),
+                listOf("Corners", "32dp, so a one-line button has fully round ends"),
                 listOf("Outline", "1.5dp"),
                 listOf("Height", "at least 52dp"),
                 listOf("Padding", "20dp across, 14dp down"),
@@ -201,7 +202,7 @@ private fun DialogsSection(hueState: HueState) {
         SpecTable(
             headers = listOf("Part", "Style"),
             rows = listOf(
-                listOf("Surface", "surface fill, outline 1.5dp, 12dp corners, 24dp padding"),
+                listOf("Surface", "surface fill, outline 1.5dp, 16dp corners, 24dp padding"),
                 listOf("Title", "Light + Bold, left-aligned"),
                 listOf("Actions", "primary text, Bold, aligned to the end"),
                 listOf("Behind it", "scrim: the background at 60% opacity"),
@@ -238,7 +239,7 @@ private fun SheetsSection(hueState: HueState) {
         SpecTable(
             headers = listOf("Part", "Style"),
             rows = listOf(
-                listOf("Surface", "surface fill, outline 1.5dp on the top and sides, 12dp top corners, 24dp padding"),
+                listOf("Surface", "surface fill, outline 1.5dp on the top and sides, 16dp top corners, 24dp padding"),
                 listOf("Icon", "optional, primary, above the title"),
                 listOf("Title", "Light + Bold, left-aligned"),
                 listOf("Option", "surface fill, outlineStrong 1.5dp, accent label"),
@@ -253,6 +254,27 @@ private fun SheetsSection(hueState: HueState) {
             listOf("Lisbon", "Porto").forEach { TabotaboOptionItem(it, selected = it == city, onClick = { city = it }) }
             SheetsDemo()
         }
+    }
+}
+
+// ---------------------------------------------------------------- Corners
+
+@Composable
+private fun CornersSection() {
+    SubSection(title = { UnfocusedText("Two"); FocusedText("corner radii") }) {
+        Paragraph {
+            +"What you press is rounder than what holds it. Both radii are theme tokens, so an app can change either one "
+            +"in a single place."
+        }
+        SpecTable(
+            headers = listOf("Token", "Default", "Used by"),
+            rows = listOf(
+                listOf("buttonCorner", "32dp", "Buttons, options, dialog actions"),
+                listOf("cardCorner", "16dp", "Cards, dialogs, the top of bottom sheets"),
+                listOf("None", "Fully round", "Pills, tags, icon actions"),
+            ),
+            weights = listOf(1f, 1f, 2f),
+        )
     }
 }
 

@@ -39,7 +39,9 @@ public data class Spacing(
  * Dimension tokens.
  *
  * @property spacing Vertical spacing scale.
- * @property cardCorner Corner radius of cards and buttons.
+ * @property buttonCorner Corner radius of buttons and options. Anything shorter than twice this, such
+ *   as a one-line button, gets fully round ends.
+ * @property cardCorner Corner radius of cards and dialogs, and of a bottom sheet's top corners.
  * @property outlineWidth Resting outline width.
  * @property highlightOutlineWidth Outline width when highlighted.
  * @property portraitMarginFraction Side margin as a fraction of the shorter screen side (0.08).
@@ -48,7 +50,8 @@ public data class Spacing(
 @Immutable
 public data class TabotaboDimensions(
     val spacing: Spacing = Spacing(),
-    val cardCorner: Dp = 12.dp,
+    val buttonCorner: Dp = 32.dp,
+    val cardCorner: Dp = 16.dp,
     val outlineWidth: Dp = 1.5.dp,
     val highlightOutlineWidth: Dp = 2.dp,
     val portraitMarginFraction: Float = 0.08f,

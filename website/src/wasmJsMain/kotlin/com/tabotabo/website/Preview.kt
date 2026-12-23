@@ -63,7 +63,7 @@ internal fun ThemePreview(hueState: HueState, modifier: Modifier = Modifier, con
         Spacer(Modifier.height(spacing.m))
         TabotaboTheme(darkTheme = dark, hueState = hueState, typography = MaterialTheme.typography) {
             val colors = TabotaboTheme.colors
-            val shape = RoundedCornerShape(16.dp)
+            val shape = RoundedCornerShape(TabotaboTheme.dimensions.cardCorner)
             Column(
                 Modifier
                     .fillMaxWidth()

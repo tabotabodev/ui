@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.Dialog
+import com.tabotabo.ui.button.TabotaboButtonDefaults
 import com.tabotabo.ui.text.EmphasisText
 import com.tabotabo.ui.text.EmphasisTextScope
 import com.tabotabo.ui.theme.TabotaboTheme
@@ -239,7 +240,7 @@ private fun DialogAction(text: String, onClick: () -> Unit) {
         style = TabotaboTheme.typography.buttonLabel,
         maxLines = 1,
         modifier = Modifier
-            .clip(RoundedCornerShape(TabotaboTheme.dimensions.cardCorner))
+            .clip(TabotaboButtonDefaults.Shape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = spacing.m, vertical = spacing.s),
     )
