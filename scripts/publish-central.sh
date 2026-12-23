@@ -13,7 +13,8 @@
 # Optional:
 #   PUBLISHING_TYPE   USER_MANAGED (default: release by clicking "Publish" in the Portal) or AUTOMATIC
 #
-# Must run on macOS: the iOS artifacts can only be built there.
+# Runs on macOS or x86_64 Linux: Kotlin/Native builds the iOS klibs on either. Adding cinterop or
+# CocoaPods to the library would make macOS a requirement again.
 set -euo pipefail
 
 VERSION="${1:?usage: $0 <version>}"

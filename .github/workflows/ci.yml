@@ -32,6 +32,12 @@ jobs:
           :tabotabo-ui:compileAndroidMain :tabotabo-ui:compileKotlinJs :tabotabo-ui:compileKotlinWasmJs
           :shared:compileKotlinJvm :shared:compileAndroidMain :shared:compileKotlinWasmJs
           :androidApp:compileDebugKotlin :desktopApp:compileKotlin :webApp:compileKotlinWasmJs :website:compileKotlinWasmJs
+      # Same build as publish.yml, minus signing and upload, so a release can't be the first to fail on Linux.
+      - name: Dry-run the Maven publication (all targets, including iOS)
+        run: |
+          ./gradlew -q :tabotabo-ui:publishAllPublicationsToStagingRepository --no-configuration-cache
+          # Gradle may skip targets the host can't build instead of failing, so check that the iOS klibs exist.
+          ls ui-lib/build/staging-repo/io/github/tabotabodev/tabotabo-ui-ios{arm64,simulatorarm64}/*/*.klib
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

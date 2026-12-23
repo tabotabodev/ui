@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   publish:
-    runs-on: macos-latest   # the iOS artifacts can only be built on macOS
+    # Kotlin/Native builds the iOS klibs on any host; only cinterop, CocoaPods or final Apple binaries need macOS.
+    runs-on: ubuntu-latest
     environment: maven-central
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
