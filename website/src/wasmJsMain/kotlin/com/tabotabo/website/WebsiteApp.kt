@@ -5,11 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -27,8 +23,6 @@ import androidx.navigation.compose.rememberNavController
 import com.tabotabo.ui.color.HueState
 import com.tabotabo.ui.color.rememberHueState
 import com.tabotabo.ui.settings.AppearanceSetting
-import com.tabotabo.ui.settings.SettingsSection
-import com.tabotabo.ui.settings.ShuffleColorsButton
 import com.tabotabo.ui.surface.TabotaboDialog
 import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.website.pages.ComponentsPage
@@ -192,28 +186,20 @@ private fun SettingsDialog(
         onConfirm = onClose,
         title = { FocusedText("Settings") },
     ) {
-        Column(Modifier.fillMaxWidth()) {
-            AppearanceControl(appearance, onAppearanceChange)
-            Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.xl))
-            SettingsSection(
-                title = "Colors",
-                description = "Every visit picks a new color. Shuffle to try another one now.",
-            ) {
-                ShuffleColorsButton(hueState = hueState, modifier = Modifier.fillMaxWidth())
-            }
-        }
+        AppearanceControl(appearance, onAppearanceChange, hueState)
     }
 }
 
-/** The appearance picker, shared by the settings dialog and the Components page's settings example. */
+/** The appearance picker with its color shuffle, shared by the settings dialog and the Components page's settings example. */
 @Composable
-internal fun AppearanceControl(appearance: Appearance, onAppearanceChange: (Appearance) -> Unit) {
+internal fun AppearanceControl(appearance: Appearance, onAppearanceChange: (Appearance) -> Unit, hueState: HueState) {
     AppearanceSetting(
         options = Appearance.entries,
         selected = appearance,
         onSelect = onAppearanceChange,
         label = { it.label },
         title = "Appearance",
-        description = "Pick light or dark, or follow your device.",
+        description = "Pick light or dark, or follow your device. Every visit picks a new color; shuffle for another.",
+        hueState = hueState,
     )
 }

@@ -43,8 +43,8 @@ import com.tabotabo.ui.color.TabotaboColors
 import com.tabotabo.ui.color.contrastRatio
 import com.tabotabo.ui.color.tabotaboColors
 import com.tabotabo.ui.settings.ShuffleColorsButton
-import com.tabotabo.ui.surface.SelectablePillRow
 import com.tabotabo.ui.surface.TabotaboCard
+import com.tabotabo.ui.surface.TabotaboComboBox
 import com.tabotabo.ui.surface.Tag
 import com.tabotabo.ui.text.Fact
 import com.tabotabo.ui.text.ScreenTitle
@@ -366,7 +366,7 @@ private fun SettingsMock() {
         Text("Appearance", color = colors.accent, style = TabotaboTheme.typography.labelLarge)
         Subtitle("Pick light or dark, or follow your device.", maxLines = Int.MAX_VALUE)
         Spacer(Modifier.height(spacing.m))
-        SelectablePillRow(listOf("Light", "Dark", "System"), appearance, { appearance = it }, label = { it })
+        TabotaboComboBox(listOf("Light", "Dark", "System"), appearance, onSelect = { appearance = it }, label = { it }) { FocusedText("Appearance") }
     }
     TabotaboCard(Modifier.fillMaxWidth(), highlighted = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {

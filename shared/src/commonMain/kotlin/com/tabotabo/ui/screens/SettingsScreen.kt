@@ -13,7 +13,6 @@ import com.tabotabo.ui.layout.ScreenHeader
 import com.tabotabo.ui.layout.ScreenScaffold
 import com.tabotabo.ui.settings.AppearanceSetting
 import com.tabotabo.ui.settings.SettingsSection
-import com.tabotabo.ui.settings.ShuffleColorsButton
 import com.tabotabo.ui.text.Fact
 import com.tabotabo.ui.theme.TabotaboTheme
 
@@ -21,7 +20,7 @@ import com.tabotabo.ui.theme.TabotaboTheme
 private const val APP_VERSION = "1.0.0"
 
 /**
- * Settings every app ships: appearance (Light / Dark / System), Shuffle colors, and About facts.
+ * Settings every app ships: appearance (Light / Dark / System) with a color shuffle, and About facts.
  * Navigation lives in the header's back arrow.
  *
  * @param webLayout Uses the single-column web layout, which already scrolls, so the content
@@ -56,14 +55,9 @@ internal fun SettingsScreen(
                 onSelect = onAppearanceChange,
                 label = { it.label },
                 title = "Appearance",
-                description = "Pick light or dark, or follow your device.",
+                description = "Pick light or dark, or follow your device. Every launch picks a new color; shuffle for another.",
+                hueState = hueState,
             )
-            SettingsSection(
-                title = "Colors",
-                description = "Every launch picks a new color. Shuffle to try another one now.",
-            ) {
-                ShuffleColorsButton(hueState = hueState)
-            }
             SettingsSection(title = "About") {
                 Fact(title = "App version", value = APP_VERSION)
                 Fact(title = "Platform", value = platformName)

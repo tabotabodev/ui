@@ -3,7 +3,6 @@ package com.tabotabo.website.pages
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
@@ -17,7 +16,6 @@ import com.tabotabo.ui.button.ActionStack
 import com.tabotabo.ui.button.PrimaryButton
 import com.tabotabo.ui.button.SecondaryButton
 import com.tabotabo.ui.color.HueState
-import com.tabotabo.ui.settings.ShuffleColorsButton
 import com.tabotabo.ui.surface.SelectablePillRow
 import com.tabotabo.ui.surface.TabotaboDialog
 import com.tabotabo.ui.surface.Tag
@@ -336,13 +334,12 @@ private fun SettingsSection(hueState: HueState, appearance: Appearance, onAppear
                     label = { it.label },
                     title = "Appearance",
                     description = "Pick light or dark, or follow your device.",
+                    hueState = hueState,   // adds the shuffle button
                 )
-                ShuffleColorsButton(hueState)
             """,
             apiPath = "com.tabotabo.ui.settings/-appearance-setting.html",
         ) {
-            AppearanceControl(appearance, onAppearanceChange)
-            ShuffleColorsButton(hueState = hueState, modifier = Modifier.fillMaxWidth())
+            AppearanceControl(appearance, onAppearanceChange, hueState)
         }
     }
 }

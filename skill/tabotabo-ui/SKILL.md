@@ -89,7 +89,7 @@ fun App() {
 | Changing value that should pop in | `PopInContent(targetState = value) { Text("$it") }` |
 | Working / thinking label | `Modifier.pulse(active)` |
 | Celebration (a milestone) | `Modifier.celebrate(trigger)` |
-| Settings screen pieces | `AppearanceSetting`, `ShuffleColorsButton(hueState)`, `SettingsSection`, `Fact` |
+| Settings screen pieces | `AppearanceSetting(…, hueState = hueState)` (combo box + shuffle button on one line), `ShuffleColorsButton(hueState)`, `ShuffleColorsIconButton(hueState)`, `SettingsSection`, `Fact` |
 | Custom outlined shape | `Modifier.outlined(color, width, shape)` |
 | Reduced motion | `TabotaboTheme(motion = TabotaboMotion.Reduced)` |
 | Tablet spacing | `TabotaboTheme(dimensions = TabotaboDimensions.default(SizeClass.Expanded))` |
@@ -119,7 +119,7 @@ fun PlanScreen(onBack: () -> Unit, onContinue: () -> Unit, isWeb: Boolean) {
 }
 ```
 
-Every app ships a **Settings** screen with appearance (Light / Dark / System), **Shuffle colors**, and an **About** section of `Fact`s, each with a plain-language description.
+Every app ships a **Settings** screen with an `AppearanceSetting` (Light / Dark / System, plus the color shuffle via `hueState`) and an **About** section of `Fact`s, each with a plain-language description.
 
 ## Gotchas
 

@@ -347,10 +347,8 @@ AppearanceSetting(
     label = { it.name },
     title = "Appearance",
     description = "Pick light or dark, or follow your device.",
+    hueState = hueState,                            // adds a shuffle button on the same line
 )
-SettingsSection(title = "Colors", description = "Every launch picks a new color.") {
-    ShuffleColorsButton(hueState)
-}
 SettingsSection(title = "About") { Fact("App version", "1.0.0") }
 ```
 

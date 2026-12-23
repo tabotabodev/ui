@@ -60,6 +60,19 @@ internal fun EditIcon(modifier: Modifier = Modifier) {
     }
 }
 
+/** Two crossing arrows drawn as thin strokes in `LocalContentColor`. Decorative: the enclosing button carries the label. */
+@Composable
+internal fun ShuffleIcon(modifier: Modifier = Modifier) {
+    val color = LocalContentColor.current
+    Canvas(modifier = modifier.size(24.dp)) {
+        strokeOnGrid(color, listOf(Offset(4f, 20f), Offset(20f, 4f)))
+        strokeOnGrid(color, listOf(Offset(15f, 4f), Offset(20f, 4f), Offset(20f, 9f)))
+        strokeOnGrid(color, listOf(Offset(4f, 4f), Offset(9f, 9f)))
+        strokeOnGrid(color, listOf(Offset(15f, 15f), Offset(20f, 20f)))
+        strokeOnGrid(color, listOf(Offset(15f, 20f), Offset(20f, 20f), Offset(20f, 15f)))
+    }
+}
+
 /** Strokes a line through [points], given on a 24 × 24 grid that is scaled to the canvas. */
 private fun DrawScope.strokeOnGrid(color: Color, points: List<Offset>, closed: Boolean = false) {
     val scale = size.minDimension / ICON_GRID
