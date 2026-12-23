@@ -53,6 +53,7 @@ internal fun ComponentsPage(hueState: HueState, appearance: Appearance, onAppear
         PillsSection()
         DialogsSection()
         SheetsSection()
+        ComboBoxSection()
         ScreenLayoutsSection()
         MotionSection()
         SettingsSection(hueState, appearance, onAppearanceChange)
@@ -231,6 +232,38 @@ private fun SheetsSection() {
             apiPath = "com.tabotabo.ui.surface/-tabotabo-bottom-sheet-single-option-selector.html",
         ) {
             SelectorSheetsDemo()
+        }
+    }
+}
+
+@Composable
+private fun ComboBoxSection() {
+    SubSection(title = { FocusedText("Combo boxes") }) {
+        Paragraph {
+            +"The current value with an edit button beside it. Tap either to change it in a bottom sheet; every pick "
+            +"applies right away. Pass a Set to pick several. "
+            link("Combo box rules", SitePage.Surfaces)
+        }
+        Example(
+            code = """
+                TabotaboComboBox(
+                    options = sizes,
+                    selected = size,
+                    onSelect = { size = it },
+                    label = { it.name },
+                    dismissOnOptionSelection = true,   // default: a close button
+                ) { UnfocusedText("Pick a"); FocusedText("size") }
+
+                TabotaboComboBox(
+                    options = toppings,
+                    selected = chosen,                 // a Set
+                    onSelectionChange = { chosen = it },
+                    label = { it.name },
+                ) { UnfocusedText("Pick your"); FocusedText("toppings") }
+            """,
+            apiPath = "com.tabotabo.ui.surface/-tabotabo-combo-box.html",
+        ) {
+            ComboBoxDemo()
         }
     }
 }

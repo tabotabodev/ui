@@ -38,6 +38,7 @@ import com.tabotabo.website.SitePageScaffold
 import com.tabotabo.website.SpecTable
 import com.tabotabo.website.SubSection
 import com.tabotabo.website.ThemePreview
+import com.tabotabo.website.pages.ComboBoxDemo
 import com.tabotabo.website.pages.InfoIcon
 import com.tabotabo.website.pages.SheetsDemo
 
@@ -60,6 +61,7 @@ internal fun SurfacesPage(hueState: HueState) {
         PillsSection(hueState)
         DialogsSection(hueState)
         SheetsSection(hueState)
+        ComboBoxSection(hueState)
         CornersSection()
         InteractionSection()
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.xl))
@@ -257,6 +259,29 @@ private fun SheetsSection(hueState: HueState) {
     }
 }
 
+// ---------------------------------------------------------------- Combo box
+
+@Composable
+private fun ComboBoxSection(hueState: HueState) {
+    SubSection(title = { UnfocusedText("Combo"); FocusedText("boxes") }) {
+        Paragraph {
+            +"A combo box shows a setting's value and opens a sheet to change it. The value is the one place with a "
+            +"tinted fill instead of an outline, so it reads as an answer, not as one more button."
+        }
+        SpecTable(
+            headers = listOf("Part", "Style"),
+            rows = listOf(
+                listOf("Value", "primaryMuted fill, onPrimaryMuted Bold label, takes the free width"),
+                listOf("Edit button", "round, outlineStrong 1dp, as tall as the value"),
+                listOf("Gap", "8dp"),
+                listOf("Sheet", "the options, with a close button unless a pick closes it"),
+            ),
+            weights = listOf(1f, 3f),
+        )
+        ThemePreview(hueState) { ComboBoxDemo() }
+    }
+}
+
 // ---------------------------------------------------------------- Corners
 
 @Composable
@@ -269,7 +294,7 @@ private fun CornersSection() {
         SpecTable(
             headers = listOf("Token", "Default", "Used by"),
             rows = listOf(
-                listOf("buttonCorner", "32dp", "Buttons, options, dialog actions"),
+                listOf("buttonCorner", "32dp", "Buttons, options, combo boxes, dialog actions"),
                 listOf("cardCorner", "16dp", "Cards, dialogs, the top of bottom sheets"),
                 listOf("None", "Fully round", "Pills, tags, icon actions"),
             ),

@@ -2,9 +2,13 @@ package com.tabotabo.ui.color
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 
 /** Hue step between consecutive [TabotaboColors.distinct] colors: the golden angle. */
 internal const val GOLDEN_ANGLE: Float = 137.5f
+
+/** Alpha of the [TabotaboColors.primary] wash in [TabotaboColors.primaryMuted]. */
+private const val PRIMARY_MUTED_ALPHA = 0.16f
 
 /**
  * The design system's full palette. It is a superset of what M3's `ColorScheme` can express:
@@ -38,6 +42,12 @@ public data class TabotaboColors(
     val outlineStrong: Color,
     val disabled: Color,
 ) {
+    /** Muted primary fill: a thin wash of [primary] over [surface], behind a value the user can change. */
+    public val primaryMuted: Color = primary.copy(alpha = PRIMARY_MUTED_ALPHA).compositeOver(surface)
+
+    /** [primary] for text and icons on [primaryMuted], nudged to [ContrastTargets.Text] against it. */
+    public val onPrimaryMuted: Color = primary.ensureContrast(ContrastTargets.Text, listOf(primaryMuted))
+
     /**
      * Returns a color for the [index]-th item that must be told apart from the others (people,
      * chart series, tags). The hue steps by the golden angle (137.5°) from [primary], uses the

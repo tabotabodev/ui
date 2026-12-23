@@ -117,7 +117,7 @@ Packages live under `com.tabotabo.ui`.
 
 ### Color: `color`
 
-All roles come from one hue, and every text role is nudged until it meets WCAG 4.5:1 contrast against both the background and the surface. `outline` is a soft, decorative border for cards, dialogs and tags. `outlineStrong` is nudged to 3:1 and borders interactive controls (secondary buttons, unselected pills). The exact formulas are in [docs/design-decisions.md](docs/design-decisions.md).
+All roles come from one hue, and every text role is nudged until it meets WCAG 4.5:1 contrast against both the background and the surface. `outline` is a soft, decorative border for cards, dialogs and tags. `outlineStrong` is nudged to 3:1 and borders interactive controls (secondary buttons, unselected pills). `primaryMuted` is a thin wash of primary behind a combo box's value, and `onPrimaryMuted` is primary nudged to 4.5:1 on it. The exact formulas are in [docs/design-decisions.md](docs/design-decisions.md).
 
 ```kotlin
 val colors = tabotaboColors(Hue(210f), isDark = true)
@@ -216,6 +216,7 @@ PrimaryButton(onClick = ::start) {              // slot API
 }
 
 IconAction(onClick = ::back, contentDescription = "Back") { MyArrowIcon() }       // bare icon, 48dp target
+TabotaboIconButton(onClick = ::edit, contentDescription = "Edit") { MyEditIcon() } // outlined, as tall as a text button
 ```
 
 Long labels scroll as a marquee instead of wrapping. Override colors with `TabotaboButtonDefaults.primaryColors().copy(…)`.
@@ -262,7 +263,7 @@ TabotaboBottomSheetMessage(                         // the same with a single OK
     description = "Your list is up to date.",
 ) { UnfocusedText("Changes"); FocusedText("saved") }
 
-TabotaboBottomSheetSingleOptionSelector(            // closes on pick; dismissOnSelect = false keeps it open
+TabotaboBottomSheetSingleOptionSelector(            // closes on pick; dismissOnOptionSelection = false keeps it open
     onDismissRequest = { show = false },
     options = cities,
     selected = city,
@@ -270,7 +271,7 @@ TabotaboBottomSheetSingleOptionSelector(            // closes on pick; dismissOn
     label = { it.name },
 ) { UnfocusedText("Where to"); FocusedText("next?") }
 
-TabotaboBottomSheetMultipleOptionSelector(          // toggles options and stays open
+TabotaboBottomSheetMultipleOptionSelector(          // toggles options and stays open; closeText = "Close" adds a button
     onDismissRequest = { show = false },
     options = cities,
     selected = visited,                             // a Set
@@ -280,6 +281,25 @@ TabotaboBottomSheetMultipleOptionSelector(          // toggles options and stays
 
 TabotaboBottomSheet(onDismissRequest = { show = false }) { dismiss -> /* your own content */ }
 TabotaboOptionItem("Lisbon", selected = true, onClick = { })   // the selectors' option, on its own
+```
+
+A combo box shows the current value with an edit button beside it, and opens the matching selector sheet to change it. Every pick applies right away.
+
+```kotlin
+TabotaboComboBox(                                   // stays open, with a close button
+    options = sizes,
+    selected = size,
+    onSelect = { size = it },
+    label = { it.name },
+    dismissOnOptionSelection = false,               // true: picking closes the sheet, and there is no close button
+) { UnfocusedText("Pick a"); FocusedText("size") }
+
+TabotaboComboBox(                                   // several values: pass a Set
+    options = toppings,
+    selected = chosen,
+    onSelectionChange = { chosen = it },
+    label = { it.name },
+) { UnfocusedText("Pick your"); FocusedText("toppings") }
 ```
 
 ### Layout: `layout`

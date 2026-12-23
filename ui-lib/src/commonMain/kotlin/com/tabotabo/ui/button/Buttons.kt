@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -52,6 +54,9 @@ internal val LocalFillActionWidth = staticCompositionLocalOf { false }
 
 /** Size of the touch target of an [IconAction]. */
 private val IconActionSize = 48.dp
+
+/** Padding around the icon of a [TabotaboIconButton]: a 24dp icon makes it as wide as a button is tall. */
+private val IconButtonPadding = PaddingValues(12.dp)
 
 /**
  * Colors of an outlined button in its enabled and disabled states.
@@ -227,6 +232,45 @@ public fun SecondaryButton(
         ButtonLabel(text, leadingIcon, trailingIcon)
     }
 }
+
+/**
+ * Outlined button holding only an [icon], e.g. edit or shuffle. It is a circle as tall as a text
+ * button, so the two line up side by side. For an icon without an outline, see [IconAction].
+ *
+ * @param contentDescription What the button does, for accessibility services.
+ * @param icon Usually 24dp; tinted through `LocalContentColor`.
+ */
+@Composable
+public fun TabotaboIconButton(
+    onClick: () -> Unit,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: TabotaboButtonColors = TabotaboButtonDefaults.secondaryColors(),
+    icon: @Composable () -> Unit,
+) {
+    // Stays round inside an ActionStack, which otherwise stretches buttons to its full width.
+    CompositionLocalProvider(LocalFillActionWidth provides false) {
+        OutlinedActionButton(
+            onClick = onClick,
+            modifier = modifier
+                .defaultMinSize(minWidth = TabotaboButtonDefaults.MinHeight)
+                .semantics { if (contentDescription != null) this.contentDescription = contentDescription },
+            enabled = enabled,
+            colors = colors,
+            shape = TabotaboButtonDefaults.Shape,
+            borderWidth = TabotaboButtonDefaults.BorderWidth,
+            contentPadding = IconButtonPadding,
+            interactionSource = null,
+        ) { icon() }
+    }
+}
+
+/**
+ * Makes a [TabotaboIconButton] as tall as its row, and still round, when large text makes its
+ * neighbours taller. The row needs `Modifier.height(IntrinsicSize.Min)`.
+ */
+internal fun Modifier.matchRowHeight(): Modifier = fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true)
 
 /**
  * The shared body of every button: an outlined, rounded surface whose colors animate between the

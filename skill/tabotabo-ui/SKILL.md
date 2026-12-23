@@ -53,7 +53,7 @@ fun App() {
 
 1. **Montserrat only.** Weight and color create hierarchy. Use `TabotaboTheme.typography` roles (`heroTitle`, `headline`, `screenTitle`, `body`, `caption`, `label`, `buttonLabel`, `footnote`, `factTitle`); never set a font per element.
 2. **Headlines emphasise a key phrase:** every hero, headline and title is Light + Bold: baseline words in Light and the accent color, the key phrase in Bold and primary. A single-word title is emphasised whole.
-3. **One hue.** Use the color roles: `background`, `surface`, `primary`, `accent` (baseline text), `muted` (subtitles), `outline` (soft card / dialog / tag borders), `outlineStrong` (3:1 borders of interactive controls), `disabled`. Error colors are Material's own (`MaterialTheme.colorScheme.error`). Don't hard-code colors. For things that must be told apart (people, chart series), use `colors.distinct(index)`.
+3. **One hue.** Use the color roles: `background`, `surface`, `primary`, `accent` (baseline text), `muted` (subtitles), `outline` (soft card / dialog / tag borders), `outlineStrong` (3:1 borders of interactive controls), `disabled`, and `primaryMuted` / `onPrimaryMuted` (a tinted fill behind a changeable value, and its text). Error colors are Material's own (`MaterialTheme.colorScheme.error`). Don't hard-code colors. For things that must be told apart (people, chart series), use `colors.distinct(index)`.
 4. **Outlined, not elevated.** No shadows, glows, gradients, illustrations or decorative icons. To draw attention to a card, highlight it: `TabotaboCard(highlighted = true)` turns its outline primary. Corners come from two tokens in `TabotaboTheme.dimensions`: `buttonCorner` (32dp) for buttons and options, `cardCorner` (16dp) for cards, dialogs and sheets. Never hard-code a radius.
 5. **Left-aligned** text, titles, cards and lists. Center only buttons and a screen's single focal object.
 6. **No layout shifts.** Reserve space for text that changes length (`minLines`) and for things that come and go.
@@ -73,8 +73,10 @@ fun App() {
 | Title/value fact ("App version" / "1.2.0") | `Fact(title, value)` |
 | Main / secondary actions | `ActionStack { PrimaryButton(text, onClick); SecondaryButton(text, onClick) }` |
 | Bare icon action (back, info, gear) | `IconAction(onClick, contentDescription) { icon }` |
+| Outlined icon-only button | `TabotaboIconButton(onClick, contentDescription) { icon }` |
 | Card | `TabotaboCard(highlighted, onClick) { … }` |
 | 2–3 way choice | `SelectablePillRow(options, selected, onSelect, label)` |
+| A setting's value that opens a sheet to change it | `TabotaboComboBox(options, selected, onSelect, label) { title DSL }`; pass a `Set` and `onSelectionChange` for several values; `dismissOnOptionSelection = true` closes on pick |
 | Small status label ("Beta", "New") | `Tag(text, color)` |
 | Dialog | `TabotaboDialog(onDismissRequest, confirmText, onConfirm, dismissText) { title DSL } { content }` |
 | Sheet that asks for a decision | `TabotaboBottomSheetAlert(onDismissRequest, description, icon, title = { title DSL }) { dismiss -> buttons }` |

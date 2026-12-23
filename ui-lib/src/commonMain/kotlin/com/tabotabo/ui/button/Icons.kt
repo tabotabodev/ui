@@ -6,11 +6,19 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
 /** Stroke width of drawn icons, as a fraction of their size. */
 private const val ICON_STROKE_FRACTION = 0.12f
+
+/** Side of the grid that [strokeOnGrid] points are given on. */
+private const val ICON_GRID = 24f
 
 /**
  * A back arrow drawn as simple vector strokes in `LocalContentColor`, centred by its drawn
@@ -40,4 +48,25 @@ internal fun CheckIcon(modifier: Modifier = Modifier) {
         drawLine(color, Offset(size.width * 0.12f, size.height * 0.52f), corner, stroke, StrokeCap.Round)
         drawLine(color, corner, Offset(size.width * 0.88f, size.height * 0.24f), stroke, StrokeCap.Round)
     }
+}
+
+/** A pencil drawn as thin strokes in `LocalContentColor`. Decorative: the enclosing button carries the label. */
+@Composable
+internal fun EditIcon(modifier: Modifier = Modifier) {
+    val color = LocalContentColor.current
+    Canvas(modifier = modifier.size(24.dp)) {
+        strokeOnGrid(color, listOf(Offset(4f, 20f), Offset(5f, 15.5f), Offset(16f, 4.5f), Offset(19.5f, 8f), Offset(8.5f, 19f)), closed = true)
+        strokeOnGrid(color, listOf(Offset(13f, 7.5f), Offset(16.5f, 11f)))
+    }
+}
+
+/** Strokes a line through [points], given on a 24 × 24 grid that is scaled to the canvas. */
+private fun DrawScope.strokeOnGrid(color: Color, points: List<Offset>, closed: Boolean = false) {
+    val scale = size.minDimension / ICON_GRID
+    val path = Path().apply {
+        moveTo(points.first().x * scale, points.first().y * scale)
+        points.drop(1).forEach { lineTo(it.x * scale, it.y * scale) }
+        if (closed) close()
+    }
+    drawPath(path, color, style = Stroke(width = 2 * scale, cap = StrokeCap.Round, join = StrokeJoin.Round))
 }

@@ -43,6 +43,7 @@ import com.tabotabo.ui.surface.TabotaboBottomSheetMessage
 import com.tabotabo.ui.surface.TabotaboBottomSheetMultipleOptionSelector
 import com.tabotabo.ui.surface.TabotaboBottomSheetSingleOptionSelector
 import com.tabotabo.ui.surface.TabotaboCard
+import com.tabotabo.ui.surface.TabotaboComboBox
 import com.tabotabo.ui.text.EmphasisTextScope
 import com.tabotabo.ui.text.TypewriterText
 import com.tabotabo.ui.text.rememberTypewriterState
@@ -144,6 +145,23 @@ internal fun InfoIcon() {
         val x = size.width / 2
         drawLine(color, Offset(x, size.height * 0.45f), Offset(x, size.height * 0.72f), stroke, StrokeCap.Round)
         drawCircle(color, stroke * 0.7f, Offset(x, size.height * 0.31f))
+    }
+}
+
+/** A combo box that closes on pick, and one for several values that stays open until closed. */
+@Composable
+internal fun ComboBoxDemo() {
+    val sizes = listOf("Small", "Medium", "Large")
+    val toppings = listOf("Basil", "Olives", "Capers")
+    var size by remember { mutableStateOf(sizes[1]) }
+    var chosen by remember { mutableStateOf(setOf(toppings.first())) }
+    TabotaboComboBox(sizes, size, onSelect = { size = it }, label = { it }, dismissOnOptionSelection = true) {
+        UnfocusedText("Pick a")
+        FocusedText("size")
+    }
+    TabotaboComboBox(toppings, chosen, onSelectionChange = { chosen = it }, label = { it }) {
+        UnfocusedText("Pick your")
+        FocusedText("toppings")
     }
 }
 

@@ -110,6 +110,18 @@ class TabotaboColorsTest {
     }
 
     @Test
+    fun everyHueKeepsValuesOnMutedPrimaryReadableInBothModes() {
+        for (degrees in 0 until 360) {
+            for (isDark in listOf(true, false)) {
+                val colors = tabotaboColors(Hue(degrees.toFloat()), isDark)
+                val ratio = contrastRatio(colors.onPrimaryMuted, colors.primaryMuted)
+                assertTrue(ratio >= ContrastTargets.Text, "onPrimaryMuted at hue $degrees dark=$isDark: $ratio")
+                assertNotEquals(colors.surface, colors.primaryMuted)
+            }
+        }
+    }
+
+    @Test
     fun strongOutlineIsTheOutlineToneMovedAwayFromTheBackground() {
         val dark = tabotaboColors(Hue(200f), isDark = true)
         val light = tabotaboColors(Hue(200f), isDark = false)

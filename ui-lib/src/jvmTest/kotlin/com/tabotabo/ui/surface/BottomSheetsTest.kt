@@ -132,13 +132,36 @@ class BottomSheetsTest {
                     selected = city,
                     onSelect = { city = it },
                     label = { it },
-                    dismissOnSelect = false,
+                    dismissOnOptionSelection = false,
                 ) { FocusedText("City") }
             }
         }
         onNodeWithText("Porto").performClick()
         waitForIdle()
         onNodeWithText("Porto").assertIsDisplayed().assertIsSelected()
+    }
+
+    @Test
+    fun closeButtonIsOptionalAndDismisses() = runComposeUiTest {
+        var closeText by mutableStateOf<String?>(null)
+        var dismissals = 0
+        setContent {
+            TestTheme {
+                TabotaboBottomSheetMultipleOptionSelector(
+                    onDismissRequest = { dismissals++ },
+                    options = List(30) { "City $it" },
+                    selected = emptySet(),
+                    onSelectionChange = {},
+                    label = { it },
+                    closeText = closeText,
+                ) { FocusedText("Cities") }
+            }
+        }
+        onNodeWithText("Close").assertDoesNotExist()
+        closeText = "Close"
+        // Pinned, so it shows without scrolling past thirty options.
+        onNodeWithText("Close").assertIsDisplayed().performClick()
+        runOnIdle { assertEquals(1, dismissals) }
     }
 
     @Test

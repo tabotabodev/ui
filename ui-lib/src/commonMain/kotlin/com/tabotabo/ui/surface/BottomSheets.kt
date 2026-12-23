@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.button.ActionStack
 import com.tabotabo.ui.button.PrimaryButton
+import com.tabotabo.ui.button.SecondaryButton
 import com.tabotabo.ui.text.EmphasisText
 import com.tabotabo.ui.text.EmphasisTextScope
 import com.tabotabo.ui.text.Subtitle
@@ -197,7 +198,8 @@ public fun TabotaboBottomSheetMessage(
  * @param label Display text for each option.
  * @param icon Drawn above the title at its own size, tinted primary through `LocalContentColor`.
  * @param optionIcon Icon of each option; omitted when null.
- * @param dismissOnSelect Whether picking an option also slides the sheet away.
+ * @param dismissOnOptionSelection Whether picking an option also slides the sheet away.
+ * @param closeText Label of a button pinned below the options that slides the sheet away; omitted when null.
  */
 @Composable
 public fun <T> TabotaboBottomSheetSingleOptionSelector(
@@ -209,17 +211,18 @@ public fun <T> TabotaboBottomSheetSingleOptionSelector(
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
     optionIcon: (@Composable (T) -> Unit)? = null,
-    dismissOnSelect: Boolean = true,
+    dismissOnOptionSelection: Boolean = true,
+    closeText: String? = null,
     title: EmphasisTextScope.() -> Unit,
 ) {
-    TabotaboBottomSheet(onDismissRequest = onDismissRequest, modifier = modifier) { dismiss ->
+    SelectorSheet(onDismissRequest, modifier, closeText) { dismiss ->
         SheetHeading(icon, title)
         OptionList(
             options = options,
             isSelected = { it == selected },
             onClick = { option ->
                 onSelect(option)
-                if (dismissOnSelect) dismiss()
+                if (dismissOnOptionSelection) dismiss()
             },
             label = label,
             optionIcon = optionIcon,
@@ -238,6 +241,7 @@ public fun <T> TabotaboBottomSheetSingleOptionSelector(
  * @param label Display text for each option.
  * @param icon Drawn above the title at its own size, tinted primary through `LocalContentColor`.
  * @param optionIcon Icon of each option; omitted when null.
+ * @param closeText Label of a button pinned below the options that slides the sheet away; omitted when null.
  */
 @Composable
 public fun <T> TabotaboBottomSheetMultipleOptionSelector(
@@ -249,9 +253,10 @@ public fun <T> TabotaboBottomSheetMultipleOptionSelector(
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
     optionIcon: (@Composable (T) -> Unit)? = null,
+    closeText: String? = null,
     title: EmphasisTextScope.() -> Unit,
 ) {
-    TabotaboBottomSheet(onDismissRequest = onDismissRequest, modifier = modifier) {
+    SelectorSheet(onDismissRequest, modifier, closeText) {
         SheetHeading(icon, title)
         OptionList(
             options = options,
@@ -261,6 +266,25 @@ public fun <T> TabotaboBottomSheetMultipleOptionSelector(
             optionIcon = optionIcon,
             role = Role.Checkbox,
         )
+    }
+}
+
+/** The body of both selectors: scrolling [content], with a close button pinned below it when [closeText] is set. */
+@Composable
+private fun SelectorSheet(
+    onDismissRequest: () -> Unit,
+    modifier: Modifier,
+    closeText: String?,
+    content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit,
+) {
+    TabotaboBottomSheet(onDismissRequest = onDismissRequest, modifier = modifier, scrollable = closeText == null) { dismiss ->
+        if (closeText == null) {
+            content(dismiss)
+        } else {
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { content(dismiss) }
+            Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.l))
+            ActionStack { SecondaryButton(text = closeText, onClick = dismiss) }
+        }
     }
 }
 

@@ -41,6 +41,7 @@ import com.tabotabo.ui.surface.TabotaboBottomSheetMessage
 import com.tabotabo.ui.surface.TabotaboBottomSheetMultipleOptionSelector
 import com.tabotabo.ui.surface.TabotaboBottomSheetSingleOptionSelector
 import com.tabotabo.ui.surface.TabotaboCard
+import com.tabotabo.ui.surface.TabotaboComboBox
 import com.tabotabo.ui.surface.TabotaboDialog
 import com.tabotabo.ui.surface.Tag
 import com.tabotabo.ui.text.Subtitle
@@ -48,7 +49,7 @@ import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.ui.typography.heroTitle
 
 /** The cards the showcase lists, one per family of components. */
-private enum class ShowcaseItem { Highlight, Choices, Sheets, Counter, DistinctColors, Working }
+private enum class ShowcaseItem { Highlight, Choices, ComboBoxes, Sheets, Counter, DistinctColors, Working }
 
 /** The bottom sheets the sheets card can open. */
 private enum class SheetDemo { Alert, Message, SingleChoice, MultipleChoice }
@@ -89,6 +90,7 @@ internal fun ShowcaseScreen(webLayout: Boolean, onOpenSettings: () -> Unit) {
             when (item) {
                 ShowcaseItem.Highlight -> HighlightCard()
                 ShowcaseItem.Choices -> ChoicesCard()
+                ShowcaseItem.ComboBoxes -> ComboBoxesCard()
                 ShowcaseItem.Sheets -> SheetsCard()
                 ShowcaseItem.Counter -> CounterCard()
                 ShowcaseItem.DistinctColors -> DistinctColorsCard()
@@ -139,6 +141,25 @@ private fun ChoicesCard() {
         CardHeading(title = "Selectable pills", description = "The selected one is outlined in primary.")
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
         SelectablePillRow(options = options, selected = selected, onSelect = { selected = it }, label = { it })
+    }
+}
+
+/** A combo box for one value and one for several; tapping either opens its sheet. */
+@Composable
+private fun ComboBoxesCard() {
+    val sizes = listOf("Small", "Medium", "Large")
+    val toppings = listOf("Basil", "Olives", "Capers")
+    var size by rememberSaveable { mutableStateOf(sizes[1]) }
+    var chosen by remember { mutableStateOf(setOf(toppings.first())) }
+    TabotaboCard(modifier = Modifier.fillMaxWidth()) {
+        CardHeading(title = "Combo boxes", description = "The value on a muted primary surface; tap to change it.")
+        Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
+        TabotaboComboBox(options = sizes, selected = size, onSelect = { size = it }, label = { it }) { UnfocusedText("Pick a"); FocusedText("size") }
+        Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.s))
+        TabotaboComboBox(options = toppings, selected = chosen, onSelectionChange = { chosen = it }, label = { it }) {
+            UnfocusedText("Pick your")
+            FocusedText("toppings")
+        }
     }
 }
 
