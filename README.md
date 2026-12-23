@@ -117,7 +117,7 @@ Packages live under `com.tabotabo.ui`.
 
 ### Color: `color`
 
-All roles come from one hue, and every text role is nudged until it meets WCAG 4.5:1 contrast against both the background and the surface. `outline` is a soft, decorative border for cards, dialogs and tags. `outlineStrong` is nudged to 3:1 and borders interactive controls (secondary buttons, unselected pills). `primaryMuted` is a thin wash of primary behind a combo box's value, and `onPrimaryMuted` is primary nudged to 4.5:1 on it. The exact formulas are in [docs/design-decisions.md](docs/design-decisions.md).
+All roles come from one hue, and every text role is nudged until it meets WCAG 4.5:1 contrast against both the background and the surface. `outline` is a soft, decorative border for cards, dialogs and tags. `outlineStrong` is nudged to 3:1 and borders interactive controls (secondary buttons, unselected pills). `primaryMuted` is a thin wash of primary behind a combo box's value, and `onPrimaryMuted` is primary nudged to 4.5:1 on it.
 
 ```kotlin
 val colors = tabotaboColors(Hue(210f), isDark = true)

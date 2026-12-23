@@ -81,7 +81,7 @@ private class RoleSpec(
     val pick: (TabotaboColors) -> Color,
 )
 
-/** The tone table from docs/design-decisions.md §1.3, used only to show the formulas. */
+/** A copy of the library's internal tone table (`Tones` in TabotaboColors.kt), used only to show the formulas. */
 private val Roles = listOf(
     RoleSpec("background", "Screen background", 0.45f to 0.97f, 0.60f to 0.04f, null) { it.background },
     RoleSpec("surface", "Card, button and dialog fill", 0.30f to 0.995f, 0.35f to 0.10f, null) { it.surface },
