@@ -96,6 +96,15 @@ fun App() {
 }
 ```
 
+If your app has its own color, pass a `hue` instead of a `hueState`:
+
+```kotlin
+TabotaboTheme(hue = Hue(210f), darkTheme = dark) { HomeScreen() }
+TabotaboTheme(hue = brandColor.toHue(), darkTheme = dark) { HomeScreen() }
+```
+
+Only the hue is used. Saturation and lightness stay the library's own, so text is readable at any hue, and `primary` is rarely the exact brand color.
+
 `TabotaboTheme` also installs a restyled `MaterialTheme`, so stock Material3 components follow the scheme.
 
 ```kotlin
@@ -129,6 +138,7 @@ colors.distinct(index = 2)          // a distinct, readable color for people / s
 hueState.shuffle()                  // "Shuffle colors"
 hueState.hue = Hue(120f)            // set a specific hue, e.g. from a slider
 Hue.random()                        // a random hue
+Color(0xFF14808C).toHue()           // the hue of a color; grays have none and give Hue(0f), red
 Hue(-30f).degrees                   // 330.0: any angle is normalised
 
 // Material3 ColorSchemes, if you only want the colors

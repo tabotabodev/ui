@@ -105,6 +105,11 @@ private fun ThemeSection() {
             """,
         )
         Paragraph {
+            +"If your app has its own color, pass "
+            bold("hue = brandColor.toHue()")
+            +" instead of a hue state. Only the hue is used, so text stays readable."
+        }
+        Paragraph {
             +"The "
             link("README", README_URL)
             +" covers the rest: saving the appearance choice, tinting system bars, custom fonts, and every component."

@@ -46,6 +46,7 @@ fun App() {
 
 - **`darkTheme` is required.** The library never reads the OS setting and has no "System" value. The app resolves the user's choice.
 - **Persist the appearance choice, not the hue.** Every launch gets a new hue; `hueState.shuffle()` re-rolls it.
+- **Fixed color:** if the app has its own color, use `TabotaboTheme(hue = Hue(210f), darkTheme = …)` or `hue = brandColor.toHue()`, and leave out the color shuffle. Only the hue is taken, so `primary` is rarely the exact brand color.
 - **System bars:** implement `SystemBarsAppearance` per platform. On Android, flip the light/dark status- and navigation-bar icons from `colors.isDark`. Pass `null` where there's nothing to tint.
 - **Theme values** come from `TabotaboTheme.colors` / `.typography` / `.dimensions` / `.motion`, like `MaterialTheme`. A restyled `MaterialTheme` is installed underneath, so stray M3 components still follow the scheme.
 

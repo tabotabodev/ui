@@ -1,6 +1,8 @@
 package com.tabotabo.ui.color
 
 import androidx.compose.runtime.saveable.SaverScope
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -49,6 +51,29 @@ class HueTest {
             val degrees = Hue.random(random).degrees
             assertTrue(degrees >= 0f && degrees < 360f, "out of range: $degrees")
         }
+    }
+
+    @Test
+    fun toHueReadsTheColorsHue() {
+        assertEquals(0f, Color.Red.toHue().degrees, 0.5f)
+        assertEquals(120f, Color.Green.toHue().degrees, 0.5f)
+        assertEquals(300f, Color.Magenta.toHue().degrees, 0.5f)
+        for (degrees in 0 until 360) {
+            val hue = Hue(degrees.toFloat())
+            assertTrue(Color.hsl(hue.degrees, 0.8f, 0.5f).toHue().distanceTo(hue) < 1f, "hue $degrees")
+        }
+    }
+
+    @Test
+    fun toHueIgnoresAlphaAndColorSpace() {
+        val teal = Color(0xFF14808C)
+        assertEquals(teal.toHue(), teal.copy(alpha = 0.3f).toHue())
+        assertTrue(teal.convert(ColorSpaces.DisplayP3).toHue().distanceTo(teal.toHue()) < 1f)
+    }
+
+    @Test
+    fun toHueOfAGrayIsZero() {
+        for (gray in listOf(Color.Black, Color.Gray, Color.White)) assertEquals(Hue(0f), gray.toHue())
     }
 
     @Test

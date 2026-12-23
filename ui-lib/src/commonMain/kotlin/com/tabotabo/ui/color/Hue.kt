@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import kotlin.jvm.JvmInline
 import kotlin.random.Random
 
@@ -36,6 +38,13 @@ public value class Hue private constructor(public val degrees: Float) {
         public fun random(random: Random = Random.Default): Hue = invoke(random.nextFloat() * FULL_TURN)
     }
 }
+
+/**
+ * Returns the hue of this color, e.g. to build a theme from a brand color. Its saturation, lightness
+ * and alpha are dropped, so the theme's primary shares the hue but is rarely the exact same color.
+ * Black, white and grays have no hue and return `Hue(0f)`, which is red.
+ */
+public fun Color.toHue(): Hue = Hue(convert(ColorSpaces.Srgb).toHsl().hue)
 
 /** Shortest angular distance between two hues, in `[0, 180]`. */
 internal fun Hue.distanceTo(other: Hue): Float {

@@ -71,6 +71,40 @@ public fun TabotaboTheme(
     }
 }
 
+/**
+ * [TabotaboTheme] in one fixed color, for apps that have their own instead of a random one on every
+ * launch. Passing a different [hue] recolors the app. To let the user shuffle or pick the color, use
+ * the overload that takes a [HueState].
+ *
+ * @param hue Hue of every color role, e.g. `Hue(210f)` or, from a brand color, `brandColor.toHue()`.
+ * @param darkTheme Whether to use the dark variant.
+ * @param typography Material [Typography]; defaults to [montserratTypography].
+ * @param dimensions Spacing / shape / stroke tokens.
+ * @param motion Animation tokens; pass [TabotaboMotion.Reduced] to honour OS reduce-motion.
+ * @param systemBars Called whenever the resolved colors change ([hue] or [darkTheme] change).
+ *   Platform code uses it to tint status/navigation bars.
+ */
+@Composable
+public fun TabotaboTheme(
+    hue: Hue,
+    darkTheme: Boolean,
+    typography: Typography = montserratTypography(),
+    dimensions: TabotaboDimensions = TabotaboDimensions.default(),
+    motion: TabotaboMotion = TabotaboMotion.Default,
+    systemBars: SystemBarsAppearance? = null,
+    content: @Composable () -> Unit,
+) {
+    TabotaboTheme(
+        darkTheme = darkTheme,
+        hueState = remember(hue) { HueState(hue) },
+        typography = typography,
+        dimensions = dimensions,
+        motion = motion,
+        systemBars = systemBars,
+        content = content,
+    )
+}
+
 /** Accessors for the current theme values, mirroring `MaterialTheme`. */
 public object TabotaboTheme {
     /** The active palette. */

@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.TestTheme
 import com.tabotabo.ui.button.TabotaboButtonColors
@@ -18,6 +19,7 @@ import com.tabotabo.ui.color.HueState
 import com.tabotabo.ui.color.TabotaboColors
 import com.tabotabo.ui.color.tabotaboColors
 import com.tabotabo.ui.layout.TabotaboDimensions
+import com.tabotabo.ui.typography.tabotaboTypography
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -57,6 +59,18 @@ class TabotaboThemeTest {
             assertFalse(colors.isDark)
             assertEquals(Hue(200f), colors.hue)
         }
+    }
+
+    @Test
+    fun fixedHueColorsTheThemeAndFollowsChanges() = runComposeUiTest {
+        var hue by mutableStateOf(Hue(30f))
+        lateinit var colors: TabotaboColors
+        setContent {
+            TabotaboTheme(hue = hue, darkTheme = true, typography = tabotaboTypography(FontFamily.Default)) { colors = TabotaboTheme.colors }
+        }
+        runOnIdle { assertEquals(tabotaboColors(Hue(30f), isDark = true), colors) }
+        hue = Hue(120f)
+        runOnIdle { assertEquals(tabotaboColors(Hue(120f), isDark = true), colors) }
     }
 
     @Test
