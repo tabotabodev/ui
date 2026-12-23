@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -24,6 +25,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import com.tabotabo.ui.button.ActionStack
 import com.tabotabo.ui.button.IconAction
 import com.tabotabo.ui.button.PrimaryButton
 import com.tabotabo.ui.button.SecondaryButton
@@ -34,6 +36,10 @@ import com.tabotabo.ui.motion.PopInContent
 import com.tabotabo.ui.motion.celebrate
 import com.tabotabo.ui.motion.pulse
 import com.tabotabo.ui.surface.SelectablePillRow
+import com.tabotabo.ui.surface.TabotaboBottomSheetAlert
+import com.tabotabo.ui.surface.TabotaboBottomSheetMessage
+import com.tabotabo.ui.surface.TabotaboBottomSheetMultipleOptionSelector
+import com.tabotabo.ui.surface.TabotaboBottomSheetSingleOptionSelector
 import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.TabotaboDialog
 import com.tabotabo.ui.surface.Tag
@@ -42,7 +48,10 @@ import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.ui.typography.heroTitle
 
 /** The cards the showcase lists, one per family of components. */
-private enum class ShowcaseItem { Highlight, Choices, Counter, DistinctColors, Working }
+private enum class ShowcaseItem { Highlight, Choices, Sheets, Counter, DistinctColors, Working }
+
+/** The bottom sheets the sheets card can open. */
+private enum class SheetDemo { Alert, Message, SingleChoice, MultipleChoice }
 
 /** Every this-many taps, the counter card celebrates. */
 private const val CELEBRATE_EVERY = 5
@@ -80,6 +89,7 @@ internal fun ShowcaseScreen(webLayout: Boolean, onOpenSettings: () -> Unit) {
             when (item) {
                 ShowcaseItem.Highlight -> HighlightCard()
                 ShowcaseItem.Choices -> ChoicesCard()
+                ShowcaseItem.Sheets -> SheetsCard()
                 ShowcaseItem.Counter -> CounterCard()
                 ShowcaseItem.DistinctColors -> DistinctColorsCard()
                 ShowcaseItem.Working -> WorkingCard()
@@ -129,6 +139,62 @@ private fun ChoicesCard() {
         CardHeading(title = "Selectable pills", description = "The selected one is outlined in primary.")
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
         SelectablePillRow(options = options, selected = selected, onSelect = { selected = it }, label = { it })
+    }
+}
+
+/** One button per kind of bottom sheet; the two selectors remember what was picked. */
+@Composable
+private fun SheetsCard() {
+    var open by rememberSaveable { mutableStateOf<SheetDemo?>(null) }
+    TabotaboCard(modifier = Modifier.fillMaxWidth()) {
+        CardHeading(title = "Bottom sheets", description = "They slide up to ask, tell, or offer a choice.")
+        Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
+        ActionStack {
+            SecondaryButton(text = "Alert", onClick = { open = SheetDemo.Alert })
+            SecondaryButton(text = "Message", onClick = { open = SheetDemo.Message })
+            SecondaryButton(text = "Single choice", onClick = { open = SheetDemo.SingleChoice })
+            SecondaryButton(text = "Multiple choice", onClick = { open = SheetDemo.MultipleChoice })
+        }
+    }
+
+    val cities = listOf("Lisbon", "Porto", "Faro")
+    var city by rememberSaveable { mutableStateOf(cities.first()) }
+    var visited by remember { mutableStateOf(setOf(cities.first())) }
+    val close = { open = null }
+    when (open) {
+        SheetDemo.Alert -> TabotaboBottomSheetAlert(
+            onDismissRequest = close,
+            description = "Its places and notes go with it.",
+            title = { UnfocusedText("Delete this"); FocusedText("trip?") },
+        ) { dismiss ->
+            PrimaryButton(text = "Delete", onClick = dismiss)
+            SecondaryButton(text = "Keep it", onClick = dismiss)
+        }
+
+        SheetDemo.Message -> TabotaboBottomSheetMessage(
+            onDismissRequest = close,
+            description = "Your preferences apply to every trip from now on.",
+            icon = { SettingsIcon() },
+        ) { UnfocusedText("Settings"); FocusedText("saved") }
+
+        SheetDemo.SingleChoice -> TabotaboBottomSheetSingleOptionSelector(
+            onDismissRequest = close,
+            options = cities,
+            selected = city,
+            onSelect = { city = it },
+            label = { it },
+        ) { UnfocusedText("Where to"); FocusedText("next?") }
+
+        SheetDemo.MultipleChoice -> TabotaboBottomSheetMultipleOptionSelector(
+            onDismissRequest = close,
+            options = cities,
+            selected = visited,
+            onSelectionChange = { visited = it },
+            label = { it },
+            optionIcon = { Box(Modifier.size(12.dp).background(LocalContentColor.current, CircleShape)) },
+        ) { UnfocusedText("Where have you"); FocusedText("been?") }
+
+        null -> Unit
     }
 }
 

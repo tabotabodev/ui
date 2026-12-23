@@ -1,6 +1,5 @@
 package com.tabotabo.website.pages.principles
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -8,10 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,9 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.button.ActionStack
 import com.tabotabo.ui.button.IconAction
@@ -33,6 +27,7 @@ import com.tabotabo.ui.surface.SelectablePill
 import com.tabotabo.ui.surface.SelectablePillRow
 import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.TabotaboDialog
+import com.tabotabo.ui.surface.TabotaboOptionItem
 import com.tabotabo.ui.surface.Tag
 import com.tabotabo.ui.text.Subtitle
 import com.tabotabo.ui.theme.TabotaboTheme
@@ -43,6 +38,8 @@ import com.tabotabo.website.SitePageScaffold
 import com.tabotabo.website.SpecTable
 import com.tabotabo.website.SubSection
 import com.tabotabo.website.ThemePreview
+import com.tabotabo.website.pages.InfoIcon
+import com.tabotabo.website.pages.SheetsDemo
 
 /**
  * Surfaces: the rules behind cards, buttons, pills, tags and dialogs (which color, width and
@@ -62,6 +59,7 @@ internal fun SurfacesPage(hueState: HueState) {
         ButtonsSection(hueState)
         PillsSection(hueState)
         DialogsSection(hueState)
+        SheetsSection(hueState)
         InteractionSection()
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.xl))
     }
@@ -151,19 +149,6 @@ private fun ButtonsSection(hueState: HueState) {
     }
 }
 
-/** An "i" in a circle, drawn as strokes in `LocalContentColor`. */
-@Composable
-private fun InfoIcon() {
-    val color = LocalContentColor.current
-    Canvas(Modifier.size(24.dp)) {
-        val stroke = size.minDimension * 0.09f
-        drawCircle(color, size.minDimension * 0.42f, style = Stroke(stroke))
-        val x = size.width / 2
-        drawLine(color, Offset(x, size.height * 0.45f), Offset(x, size.height * 0.72f), stroke, StrokeCap.Round)
-        drawCircle(color, stroke * 0.7f, Offset(x, size.height * 0.31f))
-    }
-}
-
 // ---------------------------------------------------------------- Pills and tags
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -237,6 +222,36 @@ private fun DialogsSection(hueState: HueState) {
                     Subtitle("Your packing list is up to date on every device.", maxLines = Int.MAX_VALUE)
                 }
             }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Bottom sheets
+
+@Composable
+private fun SheetsSection(hueState: HueState) {
+    SubSection(title = { UnfocusedText("Bottom"); FocusedText("sheets") }) {
+        Paragraph {
+            +"A sheet does a dialog's job from the bottom edge, within reach of a thumb. Use one to ask, to tell, or to "
+            +"offer a list of options. An option is a full-width button that lights up in primary, with a tick, when picked."
+        }
+        SpecTable(
+            headers = listOf("Part", "Style"),
+            rows = listOf(
+                listOf("Surface", "surface fill, outline 1.5dp on the top and sides, 12dp top corners, 24dp padding"),
+                listOf("Icon", "optional, primary, above the title"),
+                listOf("Title", "Light + Bold, left-aligned"),
+                listOf("Option", "surface fill, outlineStrong 1.5dp, accent label"),
+                listOf("Option, selected", "primary outline 2dp, primary label and tick"),
+                listOf("Width", "content at most 480dp"),
+                listOf("Behind it", "scrim: the background at 60% opacity"),
+            ),
+            weights = listOf(1f, 3f),
+        )
+        ThemePreview(hueState) {
+            var city by remember { mutableStateOf("Lisbon") }
+            listOf("Lisbon", "Porto").forEach { TabotaboOptionItem(it, selected = it == city, onClick = { city = it }) }
+            SheetsDemo()
         }
     }
 }

@@ -52,6 +52,7 @@ internal fun ComponentsPage(hueState: HueState, appearance: Appearance, onAppear
         CardsSection()
         PillsSection()
         DialogsSection()
+        SheetsSection()
         ScreenLayoutsSection()
         MotionSection()
         SettingsSection(hueState, appearance, onAppearanceChange)
@@ -189,6 +190,47 @@ private fun DialogsSection() {
             ) {
                 Subtitle("Your packing list is up to date on every device.", maxLines = Int.MAX_VALUE)
             }
+        }
+    }
+}
+
+@Composable
+private fun SheetsSection() {
+    SubSection(title = { FocusedText("Bottom sheets") }) {
+        Paragraph {
+            +"Shown and removed like a dialog. Call the given dismiss to slide a sheet away, or build your own content "
+            +"in a TabotaboBottomSheet. "
+            link("Sheet rules", SitePage.Surfaces)
+        }
+        Example(
+            code = """
+                TabotaboBottomSheetAlert(
+                    onDismissRequest = { open = false },
+                    description = "Its places and notes go with it.",
+                    icon = { InfoIcon() },
+                    title = { UnfocusedText("Delete this"); FocusedText("trip?") },
+                ) { dismiss ->
+                    PrimaryButton("Delete", onClick = { delete(); dismiss() })
+                    SecondaryButton("Keep it", onClick = dismiss)
+                }
+            """,
+            apiPath = "com.tabotabo.ui.surface/-tabotabo-bottom-sheet-alert.html",
+        ) {
+            SheetsDemo()
+        }
+        Example(
+            code = """
+                TabotaboBottomSheetSingleOptionSelector(
+                    onDismissRequest = { open = false },
+                    options = cities,
+                    selected = city,
+                    onSelect = { city = it },
+                    label = { it.name },
+                ) { UnfocusedText("Where to"); FocusedText("next?") }
+            """,
+            apiPath = "com.tabotabo.ui.surface/-tabotabo-bottom-sheet-single-option-selector.html",
+        ) {
+            SelectorSheetsDemo()
         }
     }
 }

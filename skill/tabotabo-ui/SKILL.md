@@ -76,6 +76,12 @@ fun App() {
 | 2–3 way choice | `SelectablePillRow(options, selected, onSelect, label)` |
 | Small status label ("Beta", "New") | `Tag(text, color)` |
 | Dialog | `TabotaboDialog(onDismissRequest, confirmText, onConfirm, dismissText) { title DSL } { content }` |
+| Sheet that asks for a decision | `TabotaboBottomSheetAlert(onDismissRequest, description, icon, title = { title DSL }) { dismiss -> buttons }` |
+| Sheet that tells something, with an OK button | `TabotaboBottomSheetMessage(onDismissRequest, description, icon, okText) { title DSL }` |
+| Pick one from a list | `TabotaboBottomSheetSingleOptionSelector(onDismissRequest, options, selected, onSelect, label) { title DSL }` |
+| Pick several from a list | `TabotaboBottomSheetMultipleOptionSelector(onDismissRequest, options, selected, onSelectionChange, label) { title DSL }` |
+| Sheet with custom content | `TabotaboBottomSheet(onDismissRequest) { dismiss -> … }` |
+| Selectable option with a tick | `TabotaboOptionItem(text, selected, onClick, icon = …)` |
 | List of cards | `CardList(items, key) { item -> TabotaboCard { … } }` inside the scaffold's content |
 | Changing value that should pop in | `PopInContent(targetState = value) { Text("$it") }` |
 | Working / thinking label | `Modifier.pulse(active)` |
@@ -117,6 +123,8 @@ Every app ships a **Settings** screen with appearance (Light / Dark / System), *
 - Emphasis text is built from segments, not from strings with markup. Spacing between segments is automatic: no space goes before punctuation; use `NoSpace()` or `Space(n)` to override. `Formatted` requires exactly one `%s`.
 - `TypewriterText` reveals each distinct text once per state. Recomposition and configuration changes don't replay it, but new text does. Use `state.restart()` to replay.
 - To switch light and dark, keep one `HueState`. Two separate `randomDarkColorScheme()` / `randomLightColorScheme()` calls produce unrelated colors.
+- Show a bottom sheet like a dialog (`if (open) TabotaboBottomSheetAlert(…)`), and close it from its own buttons with the `dismiss` they're given. Setting `open = false` there skips the slide-out.
+- `TabotaboBottomSheet` scrolls its content. Pass `scrollable = false` when the content is a `LazyColumn`.
 - Buttons fill the width only inside `ActionStack`; elsewhere, pass a modifier.
 - With `webLayout = true` the scaffold already scrolls. Don't add `verticalScroll` to its content, and `CardList` switches to a responsive grid.
 - In landscape the content pane and the header/actions pane scroll independently. Keep the content scrollable (e.g. `CardList`) rather than fixed-height.

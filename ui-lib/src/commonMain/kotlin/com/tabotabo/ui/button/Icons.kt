@@ -29,3 +29,15 @@ internal fun BackArrowIcon(modifier: Modifier = Modifier) {
         drawLine(color, tip, Offset(head, midY + head - stroke / 2), stroke, StrokeCap.Round)
     }
 }
+
+/** A tick drawn as simple vector strokes in `LocalContentColor`. Decorative: the option it marks carries the state. */
+@Composable
+internal fun CheckIcon(modifier: Modifier = Modifier) {
+    val color = LocalContentColor.current
+    Canvas(modifier = modifier.size(24.dp)) {
+        val stroke = size.minDimension * ICON_STROKE_FRACTION
+        val corner = Offset(size.width * 0.4f, size.height * 0.78f)
+        drawLine(color, Offset(size.width * 0.12f, size.height * 0.52f), corner, stroke, StrokeCap.Round)
+        drawLine(color, corner, Offset(size.width * 0.88f, size.height * 0.24f), stroke, StrokeCap.Round)
+    }
+}

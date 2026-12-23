@@ -241,6 +241,43 @@ TabotaboDialog(
 ) { Subtitle("Your list is up to date.") }
 ```
 
+Bottom sheets work like the dialog: compose one to show it, and remove it in `onDismissRequest`. Swiping, the scrim and back all slide it away first; from inside, call the `dismiss` you're given to do the same.
+
+```kotlin
+TabotaboBottomSheetAlert(                           // optional icon, title, description, buttons
+    onDismissRequest = { show = false },
+    description = "Its places and notes go with it.",
+    title = { UnfocusedText("Delete this"); FocusedText("trip?") },
+) { dismiss ->
+    PrimaryButton("Delete", onClick = { delete(); dismiss() })
+    SecondaryButton("Keep it", onClick = dismiss)
+}
+
+TabotaboBottomSheetMessage(                         // the same with a single OK button
+    onDismissRequest = { show = false },
+    description = "Your list is up to date.",
+) { UnfocusedText("Changes"); FocusedText("saved") }
+
+TabotaboBottomSheetSingleOptionSelector(            // closes on pick; dismissOnSelect = false keeps it open
+    onDismissRequest = { show = false },
+    options = cities,
+    selected = city,
+    onSelect = { city = it },
+    label = { it.name },
+) { UnfocusedText("Where to"); FocusedText("next?") }
+
+TabotaboBottomSheetMultipleOptionSelector(          // toggles options and stays open
+    onDismissRequest = { show = false },
+    options = cities,
+    selected = visited,                             // a Set
+    onSelectionChange = { visited = it },
+    label = { it.name },
+) { UnfocusedText("Where have you"); FocusedText("been?") }
+
+TabotaboBottomSheet(onDismissRequest = { show = false }) { dismiss -> /* your own content */ }
+TabotaboOptionItem("Lisbon", selected = true, onClick = { })   // the selectors' option, on its own
+```
+
 ### Layout: `layout`
 
 `ScreenScaffold` handles both orientations from its own constraints:
