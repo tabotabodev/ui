@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   test:
-    name: Tests and non-Apple targets
+    name: Tests and all targets
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -26,11 +26,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - name: Library tests
         run: ./gradlew :tabotabo-ui:jvmTest -q
-      - name: Compile library and showcase (Android, JVM, JS, Wasm)
+      - name: Compile library and showcase (Android, JVM, JS, Wasm, iOS)
         run: >
           ./gradlew -q
           :tabotabo-ui:compileAndroidMain :tabotabo-ui:compileKotlinJs :tabotabo-ui:compileKotlinWasmJs
-          :shared:compileKotlinJvm :shared:compileAndroidMain :shared:compileKotlinWasmJs
+          :shared:compileKotlinJvm :shared:compileAndroidMain :shared:compileKotlinWasmJs :shared:compileKotlinIosSimulatorArm64
           :androidApp:compileDebugKotlin :desktopApp:compileKotlin :webApp:compileKotlinWasmJs :website:compileKotlinWasmJs
       # Same build as publish.yml, minus signing and upload, so a release can't be the first to fail on Linux.
       - name: Dry-run the Maven publication (all targets, including iOS)
@@ -44,16 +44,3 @@ jobs:
         with:
           name: test-reports
           path: ui-lib/build/reports/tests
-
-  ios:
-    name: iOS targets
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
-        with:
-          distribution: zulu
-          java-version: 21
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Compile library and showcase for iOS
-        run: ./gradlew -q :tabotabo-ui:compileKotlinIosArm64 :tabotabo-ui:compileKotlinIosSimulatorArm64 :shared:compileKotlinIosSimulatorArm64
