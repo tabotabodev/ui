@@ -178,7 +178,7 @@ private fun DialogsSection() {
             """,
             apiPath = "com.tabotabo.ui.surface/-tabotabo-dialog.html",
         ) {
-            SecondaryButton("Open the dialog", onClick = { open = true }, modifier = Modifier.widthIn(max = 280.dp))
+            SecondaryButton("Open the dialog", onClick = { open = true }, modifier = Modifier.widthIn(max = 256.dp))
         }
         if (open) {
             TabotaboDialog(

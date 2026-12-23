@@ -39,7 +39,7 @@ public fun <T> CardList(
     items: List<T>,
     modifier: Modifier = Modifier,
     key: ((T) -> Any)? = null,
-    minCellWidth: Dp = 280.dp,
+    minCellWidth: Dp = 256.dp,
     itemContent: @Composable (T) -> Unit,
 ) {
     val gap = TabotaboTheme.dimensions.spacing.m

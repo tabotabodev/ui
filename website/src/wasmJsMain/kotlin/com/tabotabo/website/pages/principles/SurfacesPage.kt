@@ -72,19 +72,19 @@ internal fun SurfacesPage(hueState: HueState) {
 private fun CardsSection(hueState: HueState) {
     SubSection(title = { FocusedText("Cards") }) {
         Paragraph {
-            +"A card is the surface color with a 1.5dp outline and 16dp corners. Highlighting one turns the "
+            +"A card is the surface color with a 1dp outline and 16dp corners. Highlighting one turns the "
             +"outline primary and makes it slightly thicker."
         }
         SpecTable(
             headers = listOf("State", "Fill", "Outline"),
             rows = listOf(
-                listOf("Resting", "surface", "outline, 1.5dp"),
+                listOf("Resting", "surface", "outline, 1dp"),
                 listOf("Highlighted", "surface", "primary, 2dp"),
             ),
             weights = listOf(1f, 1f, 1.2f),
         )
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
-        CodeHint("highlight: outline to primary · width 1.5dp to 2dp   // both over 250 ms")
+        CodeHint("highlight: outline to primary · width 1dp to 2dp   // both over 250 ms")
         ThemePreview(hueState) {
             var highlighted by remember { mutableStateOf(true) }
             TabotaboCard(Modifier.fillMaxWidth()) {
@@ -126,12 +126,12 @@ private fun ButtonsSection(hueState: HueState) {
             headers = listOf("Size", "Value"),
             rows = listOf(
                 listOf("Corners", "32dp, so a one-line button has fully round ends"),
-                listOf("Outline", "1.5dp"),
-                listOf("Height", "at least 52dp"),
-                listOf("Padding", "20dp across, 14dp down"),
-                listOf("Icon", "20dp, 8dp from the label"),
+                listOf("Outline", "1dp"),
+                listOf("Height", "at least 48dp"),
+                listOf("Padding", "16dp across, 12dp down"),
+                listOf("Icon", "16dp, 8dp from the label"),
                 listOf("Icon action", "48dp round touch area, no card"),
-                listOf("Stack", "12dp apart; on the web at most 480dp wide"),
+                listOf("Stack", "12dp apart; on the web at most 512dp wide"),
             ),
             weights = listOf(1f, 2f),
         )
@@ -163,10 +163,10 @@ private fun PillsSection(hueState: HueState) {
         SpecTable(
             headers = listOf("Element", "Outline", "Label"),
             rows = listOf(
-                listOf("Pill, unselected", "outlineStrong, 1.5dp", "muted, Bold"),
+                listOf("Pill, unselected", "outlineStrong, 1dp", "muted, Bold"),
                 listOf("Pill, selected", "primary, 2dp", "primary, Bold"),
                 listOf("Pill, disabled", "as its state", "disabled"),
-                listOf("Tag", "its color (muted by default), 1.5dp", "same color, small Bold"),
+                listOf("Tag", "its color (muted by default), 1dp", "same color, small Bold"),
             ),
             weights = listOf(1.2f, 1.6f, 1.2f),
         )
@@ -202,7 +202,7 @@ private fun DialogsSection(hueState: HueState) {
         SpecTable(
             headers = listOf("Part", "Style"),
             rows = listOf(
-                listOf("Surface", "surface fill, outline 1.5dp, 16dp corners, 24dp padding"),
+                listOf("Surface", "surface fill, outline 1dp, 16dp corners, 24dp padding"),
                 listOf("Title", "Light + Bold, left-aligned"),
                 listOf("Actions", "primary text, Bold, aligned to the end"),
                 listOf("Behind it", "scrim: the background at 60% opacity"),
@@ -211,7 +211,7 @@ private fun DialogsSection(hueState: HueState) {
         )
         ThemePreview(hueState) {
             var open by remember { mutableStateOf(false) }
-            SecondaryButton("Open a dialog", onClick = { open = true }, modifier = Modifier.widthIn(max = 280.dp))
+            SecondaryButton("Open a dialog", onClick = { open = true }, modifier = Modifier.widthIn(max = 256.dp))
             if (open) {
                 TabotaboDialog(
                     onDismissRequest = { open = false },
@@ -239,12 +239,12 @@ private fun SheetsSection(hueState: HueState) {
         SpecTable(
             headers = listOf("Part", "Style"),
             rows = listOf(
-                listOf("Surface", "surface fill, outline 1.5dp on the top and sides, 16dp top corners, 24dp padding"),
+                listOf("Surface", "surface fill, outline 1dp on the top and sides, 16dp top corners, 24dp padding"),
                 listOf("Icon", "optional, primary, above the title"),
                 listOf("Title", "Light + Bold, left-aligned"),
-                listOf("Option", "surface fill, outlineStrong 1.5dp, accent label"),
+                listOf("Option", "surface fill, outlineStrong 1dp, accent label"),
                 listOf("Option, selected", "primary outline 2dp, primary label and tick"),
-                listOf("Width", "content at most 480dp"),
+                listOf("Width", "at most 512dp"),
                 listOf("Behind it", "scrim: the background at 60% opacity"),
             ),
             weights = listOf(1f, 3f),

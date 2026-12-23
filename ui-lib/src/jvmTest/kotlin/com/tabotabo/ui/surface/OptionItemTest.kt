@@ -69,7 +69,7 @@ class OptionItemTest {
             TestTheme {
                 colors = TabotaboTheme.colors
                 // Horizontal content padding plus half the icon: the middle of the tick.
-                tickInset = with(LocalDensity.current) { 30.dp.roundToPx() }
+                tickInset = with(LocalDensity.current) { 24.dp.roundToPx() }
                 TabotaboOptionItem("Lisbon", selected = selected, onClick = {}, modifier = Modifier.width(300.dp))
             }
         }

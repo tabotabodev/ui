@@ -6,10 +6,13 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Spacing multiplier applied by [SizeClass.Expanded]. */
-private const val EXPANDED_SPACING_SCALE = 1.5f
+/** Spacing of [SizeClass.Expanded]: about half as large again as the default, kept on the [DimensionScale]. */
+private val ExpandedSpacing = Spacing(xs = 6.dp, s = 12.dp, m = 16.dp, l = 24.dp, xl = 36.dp)
 
-/** Shorter-side width from which a screen counts as [SizeClass.Expanded]. */
+/**
+ * Shorter-side width from which a screen counts as [SizeClass.Expanded]. Android's own tablet
+ * breakpoint, so it is exempt from the [DimensionScale].
+ */
 internal val ExpandedThreshold: Dp = 600.dp
 
 /** Coarse screen size, from the shorter side of the available space. */
@@ -29,14 +32,11 @@ public data class Spacing(
     val m: Dp = 12.dp,
     val l: Dp = 16.dp,
     val xl: Dp = 24.dp,
-) {
-    /** Returns this scale with every step multiplied by [factor]. */
-    internal fun scaled(factor: Float): Spacing =
-        Spacing(xs * factor, s * factor, m * factor, l * factor, xl * factor)
-}
+)
 
 /**
- * Dimension tokens.
+ * Dimension tokens. Every default size is on the [DimensionScale], and so are the margins computed
+ * from the two fractions.
  *
  * @property spacing Vertical spacing scale.
  * @property buttonCorner Corner radius of buttons and options. Anything shorter than twice this, such
@@ -52,16 +52,16 @@ public data class TabotaboDimensions(
     val spacing: Spacing = Spacing(),
     val buttonCorner: Dp = 32.dp,
     val cardCorner: Dp = 16.dp,
-    val outlineWidth: Dp = 1.5.dp,
+    val outlineWidth: Dp = 1.dp,
     val highlightOutlineWidth: Dp = 2.dp,
     val portraitMarginFraction: Float = 0.08f,
     val landscapeMarginFraction: Float = 0.14f,
 ) {
     public companion object {
-        /** Tokens for [sizeClass]; [SizeClass.Expanded] scales [spacing] up by 1.5×. */
+        /** Tokens for [sizeClass]; [SizeClass.Expanded] has a larger [spacing]. */
         public fun default(sizeClass: SizeClass = SizeClass.Compact): TabotaboDimensions = when (sizeClass) {
             SizeClass.Compact -> TabotaboDimensions()
-            SizeClass.Expanded -> TabotaboDimensions(spacing = Spacing().scaled(EXPANDED_SPACING_SCALE))
+            SizeClass.Expanded -> TabotaboDimensions(spacing = ExpandedSpacing)
         }
     }
 }

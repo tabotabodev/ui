@@ -143,7 +143,7 @@ private fun HueControl(hueState: HueState) {
         )
         Subtitle("Drag to recolor the site. A reload picks a new hue.", maxLines = Int.MAX_VALUE)
         Spacer(Modifier.height(spacing.m))
-        ShuffleColorsButton(hueState = hueState, modifier = Modifier.widthIn(max = 320.dp).fillMaxWidth())
+        ShuffleColorsButton(hueState = hueState, modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth())
     }
 }
 
@@ -151,7 +151,7 @@ private fun HueControl(hueState: HueState) {
 @Composable
 private fun HueTrack() {
     val wheel = remember { (0..12).map { Color.hsl(it * 30f % 360f, 0.85f, 0.5f) } }
-    Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)).background(Brush.horizontalGradient(wheel)))
+    Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Brush.horizontalGradient(wheel)))
 }
 
 // ---------------------------------------------------------------- Pipeline
@@ -250,7 +250,7 @@ private fun ModeResult(role: RoleSpec, palette: TabotaboColors, isDark: Boolean,
     val moved = ((finalLightness - baseLightness) / 0.01f).roundToInt()
     Column(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(28.dp).clip(RoundedCornerShape(6.dp)).background(color).border(1.dp, colors.outline, RoundedCornerShape(6.dp)))
+            Box(Modifier.size(32.dp).clip(RoundedCornerShape(6.dp)).background(color).border(1.dp, colors.outline, RoundedCornerShape(6.dp)))
             Spacer(Modifier.width(TabotaboTheme.dimensions.spacing.s))
             Column {
                 Text("${if (isDark) "Dark" else "Light"} · ${color.hex()}", color = colors.accent, style = typography.labelMedium)

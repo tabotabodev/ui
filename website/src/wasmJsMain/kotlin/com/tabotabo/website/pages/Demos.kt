@@ -55,14 +55,14 @@ import com.tabotabo.ui.theme.TabotaboTheme
 /** A phone-sized frame running a real portrait `ScreenScaffold`: header, cards and a pinned action. */
 @Composable
 internal fun PhoneFrame() {
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(24.dp)
     val destinations = listOf("Lisbon" to "4 days · coast", "Kyoto" to "6 days · temples")
     var selected by remember { mutableStateOf(destinations.first().first) }
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Box(
             Modifier
-                .width(minOf(maxWidth, 300.dp))
-                .height(480.dp)
+                .width(minOf(maxWidth, 360.dp))
+                .height(512.dp)
                 .clip(shape)
                 .border(TabotaboTheme.dimensions.outlineWidth, TabotaboTheme.colors.outline, shape),
         ) {
@@ -104,7 +104,7 @@ internal fun TypewriterDemo(content: EmphasisTextScope.() -> Unit) {
         style = TabotaboTheme.typography.headlineMedium,
         content = content,
     )
-    SecondaryButton("Replay", onClick = { replay++ }, modifier = Modifier.widthIn(max = 200.dp))
+    SecondaryButton("Replay", onClick = { replay++ }, modifier = Modifier.widthIn(max = 180.dp))
 }
 
 /** A card counting taps: the number pops in, and every fifth tap celebrates. */
@@ -154,8 +154,8 @@ private enum class SheetDemo { Alert, Message, SingleChoice, MultipleChoice }
 @Composable
 internal fun SheetsDemo() {
     var open by remember { mutableStateOf<SheetDemo?>(null) }
-    SecondaryButton("Open the alert", onClick = { open = SheetDemo.Alert }, modifier = Modifier.widthIn(max = 280.dp))
-    SecondaryButton("Open the message", onClick = { open = SheetDemo.Message }, modifier = Modifier.widthIn(max = 280.dp))
+    SecondaryButton("Open the alert", onClick = { open = SheetDemo.Alert }, modifier = Modifier.widthIn(max = 256.dp))
+    SecondaryButton("Open the message", onClick = { open = SheetDemo.Message }, modifier = Modifier.widthIn(max = 256.dp))
     if (open == SheetDemo.Alert) {
         TabotaboBottomSheetAlert(
             onDismissRequest = { open = null },
@@ -182,8 +182,8 @@ internal fun SelectorSheetsDemo() {
     var open by remember { mutableStateOf<SheetDemo?>(null) }
     var city by remember { mutableStateOf(cities.first()) }
     var visited by remember { mutableStateOf(setOf(cities.first())) }
-    SecondaryButton("Pick one", onClick = { open = SheetDemo.SingleChoice }, modifier = Modifier.widthIn(max = 280.dp))
-    SecondaryButton("Pick several", onClick = { open = SheetDemo.MultipleChoice }, modifier = Modifier.widthIn(max = 280.dp))
+    SecondaryButton("Pick one", onClick = { open = SheetDemo.SingleChoice }, modifier = Modifier.widthIn(max = 256.dp))
+    SecondaryButton("Pick several", onClick = { open = SheetDemo.MultipleChoice }, modifier = Modifier.widthIn(max = 256.dp))
     if (open == SheetDemo.SingleChoice) {
         TabotaboBottomSheetSingleOptionSelector(
             onDismissRequest = { open = null },

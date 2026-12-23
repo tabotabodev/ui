@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import com.tabotabo.ui.button.IconAction
 import com.tabotabo.ui.button.PrimaryButton
 import com.tabotabo.ui.button.SecondaryButton
+import com.tabotabo.ui.layout.DimensionScale
 import com.tabotabo.ui.layout.ScreenHeader
 import com.tabotabo.ui.layout.ScreenScaffold
 import com.tabotabo.ui.surface.TabotaboDialog
@@ -60,10 +61,10 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** Below this window width the site uses its phone layout: menu button and phone type scale. */
-internal val PhoneMaxWidth: Dp = 600.dp
+internal val PhoneMaxWidth: Dp = 720.dp
 
 /** Height of the site header row. */
-private val HeaderHeight = 56.dp
+private val HeaderHeight = 60.dp
 
 /** Minimum size of anything tappable. */
 private val TouchTarget = 48.dp
@@ -94,10 +95,10 @@ internal fun siteTypography(phone: Boolean): Typography {
 }
 
 /** Widest the page column gets, as in the library's web layout. */
-private val ColumnMaxWidth = 1080.dp
+private val ColumnMaxWidth = 1024.dp
 
-/** Side padding of the page column for a window [width] wide: 6% of it, 20–96dp (the library's web layout). */
-private fun columnPadding(width: Dp): Dp = (width * 0.06f).coerceIn(20.dp, 96.dp)
+/** Side padding of the page column for a window [width] wide: 6% of it, 16–64dp (the library's web layout). */
+private fun columnPadding(width: Dp): Dp = DimensionScale.nearest((width * 0.06f).coerceIn(16.dp, 64.dp))
 
 /**
  * The frame every page shares: the site header pinned to the top, then a scrolling column with a
@@ -286,7 +287,7 @@ private fun SiteFooter() {
     val uriHandler = LocalUriHandler.current
     val colors = TabotaboTheme.colors
     val spacing = TabotaboTheme.dimensions.spacing
-    Spacer(Modifier.height(56.dp))
+    Spacer(Modifier.height(60.dp))
     Box(Modifier.fillMaxWidth().height(TabotaboTheme.dimensions.outlineWidth).background(colors.outline))
     Column(
         Modifier.fillMaxWidth().padding(top = spacing.l, bottom = spacing.xl),

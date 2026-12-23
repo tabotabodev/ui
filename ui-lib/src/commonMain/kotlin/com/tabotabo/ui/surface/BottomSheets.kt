@@ -50,8 +50,8 @@ import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.ui.typography.EmphasisWeights
 import kotlinx.coroutines.launch
 
-/** Width cap of a sheet's content on wide screens; the same as a web action stack. */
-private val SheetContentMaxWidth = 480.dp
+/** Width cap of a sheet on wide screens. */
+private val SheetMaxWidth = 512.dp
 
 /** Motion scheme that makes Material's sheet and scrim jump to their end state, for reduced motion. */
 private object InstantMotionScheme : MotionScheme {
@@ -105,7 +105,7 @@ public fun TabotaboBottomSheet(
             onDismissRequest = onDismissRequest,
             modifier = modifier,
             sheetState = state,
-            sheetMaxWidth = SheetContentMaxWidth + padding * 2,
+            sheetMaxWidth = SheetMaxWidth,
             shape = RoundedCornerShape(topStart = dimensions.cardCorner, topEnd = dimensions.cardCorner),
             containerColor = colors.surface,
             contentColor = colors.accent,

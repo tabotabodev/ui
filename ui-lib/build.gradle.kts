@@ -54,6 +54,13 @@ kotlin {
     }
 }
 
+// DimensionRuleTest reads the Kotlin sources of every module, so a change in any of them must re-run it.
+tasks.named<Test>("jvmTest") {
+    inputs.files(fileTree(rootDir) { include("*/src/**/*.kt") })
+        .withPropertyName("kotlinSourcesOfEveryModule")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 compose.resources {
     publicResClass = false
     packageOfResClass = "com.tabotabo.ui.resources"

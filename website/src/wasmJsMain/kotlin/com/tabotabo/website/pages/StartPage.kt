@@ -139,7 +139,7 @@ private fun ClaudeSkillSection() {
             +" so everyone on that project gets it."
         }
         Paragraph { bold("In the Claude apps"); +", download the skill as a zip and upload it from Claude's skills settings." }
-        ActionStack(modifier = Modifier.padding(top = spacing.xl), maxWidth = 480.dp, alignment = Alignment.Start) {
+        ActionStack(modifier = Modifier.padding(top = spacing.xl), maxWidth = 512.dp, alignment = Alignment.Start) {
             SecondaryButton("Download the skill", onClick = { uriHandler.openUri("skill/tabotabo-ui-skill.zip") })
         }
     }

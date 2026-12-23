@@ -24,7 +24,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.button.SecondaryButton
+import com.tabotabo.ui.layout.SizeClass
 import com.tabotabo.ui.layout.Spacing
+import com.tabotabo.ui.layout.TabotaboDimensions
 import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.text.TypewriterText
 import com.tabotabo.ui.text.rememberTypewriterState
@@ -44,6 +46,7 @@ internal fun LayoutPage() {
     SitePageScaffold(page = SitePage.Layout) {
         AlignmentSection()
         ScaffoldSection()
+        ScaleSection()
         SpacingSection()
         MarginsSection()
         NoShiftsSection()
@@ -75,34 +78,57 @@ private fun ScaffoldSection() {
 }
 
 @Composable
+private fun ScaleSection() {
+    SubSection(title = { UnfocusedText("Every size on"); FocusedText("one scale") }) {
+        Paragraph {
+            +"A size is a power of two where one fits, and otherwise an anti-prime: a number with more divisors than any "
+            +"smaller one, so it splits evenly into halves, thirds and quarters. Computed sizes round to the nearest "
+            +"value, and to the power of two on a tie. Font sizes and the 600dp tablet breakpoint are exempt."
+        }
+        SpecTable(
+            headers = listOf("Family", "Sizes in dp"),
+            rows = listOf(
+                listOf("Powers of two", "1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024"),
+                listOf("Anti-primes", "6, 12, 24, 36, 48, 60, 120, 180, 240, 360, 720, 840"),
+            ),
+            weights = listOf(1f, 3f),
+        )
+        Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
+        CodeHint("DimensionScale.nearest(width * 0.08f)   // 390dp wide: 31.2 rounds to 32")
+    }
+}
+
+@Composable
 private fun SpacingSection() {
     val compact = Spacing()
+    val expanded = TabotaboDimensions.default(SizeClass.Expanded).spacing
     SubSection(title = { UnfocusedText("A fixed"); FocusedText("spacing scale") }) {
         Paragraph {
-            +"Five steps for all vertical spacing, drawn below at their real size. On tablets, desktops and wide windows "
-            +"(a shorter side of 600dp or more), every step grows by half."
+            +"Five steps for all vertical spacing, drawn below at their real size. Tablets, desktops and wide windows "
+            +"(a shorter side of 600dp or more) have a larger set, shown second."
         }
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.l))
         TabotaboCard(Modifier.fillMaxWidth()) {
             Column(verticalArrangement = Arrangement.spacedBy(TabotaboTheme.dimensions.spacing.m)) {
-                listOf("xs" to compact.xs, "s" to compact.s, "m" to compact.m, "l" to compact.l, "xl" to compact.xl).forEach { (name, size) ->
-                    SpacingRow(name, size)
-                }
+                SpacingRow("xs", compact.xs, expanded.xs)
+                SpacingRow("s", compact.s, expanded.s)
+                SpacingRow("m", compact.m, expanded.m)
+                SpacingRow("l", compact.l, expanded.l)
+                SpacingRow("xl", compact.xl, expanded.xl)
             }
         }
     }
 }
 
-/** One step of the scale: its name, a square at its compact size, and one at its expanded size. */
+/** One step of the scale: its [name], a square at its [compact] size, and one at its [expanded] size. */
 @Composable
-private fun SpacingRow(name: String, size: Dp) {
+private fun SpacingRow(name: String, compact: Dp, expanded: Dp) {
     val colors = TabotaboTheme.colors
     val typography = TabotaboTheme.typography
-    val expanded = size * 1.5f
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(name, Modifier.width(40.dp), color = colors.accent, style = typography.labelLarge)
-        Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterStart) { Square(size) }
-        Text("${size.value.roundToInt()}dp", Modifier.width(56.dp), color = colors.muted, style = typography.bodySmall)
+        Text(name, Modifier.width(36.dp), color = colors.accent, style = typography.labelLarge)
+        Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterStart) { Square(compact) }
+        Text("${compact.value.roundToInt()}dp", Modifier.width(60.dp), color = colors.muted, style = typography.bodySmall)
         Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterStart) { Square(expanded, faded = true) }
         Text("${expanded.value.roundToInt()}dp wide", color = colors.muted, style = typography.bodySmall)
     }
@@ -118,21 +144,21 @@ private fun Square(size: Dp, faded: Boolean = false) {
 private fun MarginsSection() {
     SubSection(title = { UnfocusedText("Margins that"); FocusedText("scale") }) {
         Paragraph {
-            +"Side margins are a share of the screen's shorter side, so they feel the same on every device."
+            +"Side margins are a share of the screen's shorter side, rounded to the scale, so they feel the same on every device."
         }
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
         CodeHint(
             """
             sideMargin = shorterSide × (portrait ? 0.08 : 0.14)
-            web: one centred column, at most 1080 wide, padding 6% of the width (20–96)
+            web: one centred column, at most 1024 wide, padding 6% of the width (16–64)
             """,
         )
         SpecTable(
             headers = listOf("Screen", "Shorter side", "Margin"),
             rows = listOf(
-                listOf("Small phone, portrait", "360dp", "29dp"),
-                listOf("Phone, portrait", "390dp", "31dp"),
-                listOf("Phone, landscape", "390dp", "55dp"),
+                listOf("Small phone, portrait", "360dp", "32dp"),
+                listOf("Phone, portrait", "390dp", "32dp"),
+                listOf("Phone, landscape", "390dp", "60dp"),
                 listOf("Tablet, portrait", "800dp", "64dp"),
             ),
             weights = listOf(2f, 1f, 1f),
@@ -165,7 +191,7 @@ private fun NoShiftsSection() {
             SecondaryButton(
                 "Change the status",
                 onClick = { index = (index + 1) % Statuses.size },
-                modifier = Modifier.widthIn(max = 280.dp),
+                modifier = Modifier.widthIn(max = 256.dp),
             )
         }
     }

@@ -53,7 +53,7 @@ internal fun NotFoundPage() {
         PrimaryButton(
             "Go home",
             onClick = { navigate(SitePage.Home) },
-            modifier = Modifier.widthIn(max = 320.dp),
+            modifier = Modifier.widthIn(max = 360.dp),
             colors = TabotaboButtonDefaults.primaryColors().copy(content = error, border = error),
         )
     }

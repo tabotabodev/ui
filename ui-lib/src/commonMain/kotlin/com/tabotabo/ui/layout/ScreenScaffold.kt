@@ -42,18 +42,19 @@ private const val LANDSCAPE_HEADER_PANE_WEIGHT = 0.45f
 
 /** Web side padding: a fraction of the viewport width, clamped to [WebMinPadding]..[WebMaxPadding]. */
 private const val WEB_PADDING_FRACTION = 0.06f
-private val WebMinPadding = 20.dp
-private val WebMaxPadding = 96.dp
+private val WebMinPadding = 16.dp
+private val WebMaxPadding = 64.dp
 
 /** Width cap of stacked action buttons in the web layout. */
-private val WebActionsMaxWidth = 480.dp
+private val WebActionsMaxWidth = 512.dp
 
-/** Side margin for a space whose shorter side is [shorterSide]. */
+/** Side margin for a space whose shorter side is [shorterSide], on the [DimensionScale]. */
 internal fun TabotaboDimensions.horizontalMargin(shorterSide: Dp, isLandscape: Boolean): Dp =
-    shorterSide * if (isLandscape) landscapeMarginFraction else portraitMarginFraction
+    DimensionScale.nearest(shorterSide * if (isLandscape) landscapeMarginFraction else portraitMarginFraction)
 
-/** Web side padding for a viewport [width] wide. */
-internal fun webHorizontalPadding(width: Dp): Dp = (width * WEB_PADDING_FRACTION).coerceIn(WebMinPadding, WebMaxPadding)
+/** Web side padding for a viewport [width] wide, on the [DimensionScale]. */
+internal fun webHorizontalPadding(width: Dp): Dp =
+    DimensionScale.nearest((width * WEB_PADDING_FRACTION).coerceIn(WebMinPadding, WebMaxPadding))
 
 /**
  * Screen skeleton driven by its own constraints, with no platform window APIs.
@@ -73,7 +74,7 @@ public fun ScreenScaffold(
     modifier: Modifier = Modifier,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
     webLayout: Boolean = false,
-    webMaxWidth: Dp = 1080.dp,
+    webMaxWidth: Dp = 1024.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val dimensions = TabotaboTheme.dimensions
@@ -128,7 +129,7 @@ private fun LandscapeLayout(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val dimensions = TabotaboTheme.dimensions
-    val paneGap = shorterSide * dimensions.portraitMarginFraction
+    val paneGap = dimensions.horizontalMargin(shorterSide, isLandscape = false)
     Row(
         modifier = Modifier.fillMaxSize().padding(horizontal = margin, vertical = dimensions.spacing.l),
         horizontalArrangement = Arrangement.spacedBy(paneGap),

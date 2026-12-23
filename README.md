@@ -107,6 +107,8 @@ TabotaboTheme.motion      // animation tokens
 
 By default, buttons have 32dp corners (`buttonCorner`), and cards and dialogs have 16dp corners (`cardCorner`). Change either for the whole app with `TabotaboTheme(dimensions = TabotaboDimensions(cardCorner = 12.dp))`.
 
+Every size is on one scale: a power of two where one fits (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024), otherwise an anti-prime (6, 12, 24, 36, 48, 60, 120, 180, 240, 360, 720). `size in DimensionScale` checks a size and `DimensionScale.nearest(size)` rounds one. In this repo, `DimensionRuleTest` fails on any `.dp` literal that is off the scale. Font sizes and the 600dp tablet breakpoint are exempt.
+
 ---
 
 ## API usage
@@ -286,7 +288,7 @@ TabotaboOptionItem("Lisbon", selected = true, onClick = { })   // the selectors'
 
 - **Portrait:** header on top, content centred, actions pinned to the bottom.
 - **Landscape:** content scrolls on the left; header and actions sit on the right, vertically centred and scrollable.
-- **Web** (`webLayout = true`): one centred column (max 1080dp), with actions capped at 480dp.
+- **Web** (`webLayout = true`): one centred column (max 1024dp), with actions capped at 512dp.
 
 ```kotlin
 ScreenScaffold(

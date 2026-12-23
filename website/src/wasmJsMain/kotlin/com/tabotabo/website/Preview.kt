@@ -39,7 +39,7 @@ internal class PreviewModeState {
 internal val LocalPreviewMode = staticCompositionLocalOf { PreviewModeState() }
 
 /** Width cap of the Light / Dark toggle. */
-private val ToggleMaxWidth = 280.dp
+private val ToggleMaxWidth = 256.dp
 
 /**
  * A live preview with a Light / Dark toggle above it. [content] runs in its own `TabotaboTheme`

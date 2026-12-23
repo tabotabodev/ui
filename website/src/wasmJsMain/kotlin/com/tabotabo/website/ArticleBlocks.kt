@@ -38,10 +38,10 @@ import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.ui.typography.EmphasisWeights
 
 /** Comfortable reading width for article prose. */
-private val ReadingWidth = 680.dp
+private val ReadingWidth = 720.dp
 
 /** Width from which an example shows its code and output side by side. */
-private val SideBySideWidth = 760.dp
+private val SideBySideWidth = 720.dp
 
 /** Root of the published Dokka reference, relative to the website. */
 private const val API_ROOT = "api/tabotabo-ui/"
@@ -94,7 +94,7 @@ internal fun Paragraph(modifier: Modifier = Modifier, content: ParagraphScope.()
 /** A smaller heading inside a section, followed by its [content]. */
 @Composable
 internal fun SubSection(title: EmphasisTextScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(top = 40.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 36.dp)) {
         EmphasisText(style = TabotaboTheme.typography.headlineSmall, weights = EmphasisWeights.Title, content = title)
         content()
     }

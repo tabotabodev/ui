@@ -139,19 +139,19 @@ private fun SurfaceSample() {
     val dimensions = TabotaboTheme.dimensions
     val shape = RoundedCornerShape(dimensions.cardCorner)
     Row(horizontalArrangement = Arrangement.spacedBy(dimensions.spacing.s)) {
-        Box(Modifier.size(width = 72.dp, height = 48.dp).clip(shape).background(colors.surface).border(dimensions.outlineWidth, colors.outline, shape))
-        Box(Modifier.size(width = 72.dp, height = 48.dp).clip(shape).background(colors.surface).border(dimensions.highlightOutlineWidth, colors.primary, shape))
+        Box(Modifier.size(width = 64.dp, height = 48.dp).clip(shape).background(colors.surface).border(dimensions.outlineWidth, colors.outline, shape))
+        Box(Modifier.size(width = 64.dp, height = 48.dp).clip(shape).background(colors.surface).border(dimensions.highlightOutlineWidth, colors.primary, shape))
     }
 }
 
-/** The spacing scale as bars, 4 to 24dp. */
+/** The spacing scale as bars, 4 to 24dp, drawn at twice the size. */
 @Composable
 private fun SpacingSample() {
     val colors = TabotaboTheme.colors
     val spacing = TabotaboTheme.dimensions.spacing
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing.s)) {
         listOf(4, 8, 12, 16, 24).forEach { value ->
-            Box(Modifier.width(10.dp).height((value * 1.5f).dp).clip(RoundedCornerShape(2.dp)).background(colors.primary))
+            Box(Modifier.width(8.dp).height((value * 2).dp).clip(RoundedCornerShape(2.dp)).background(colors.primary))
         }
     }
 }

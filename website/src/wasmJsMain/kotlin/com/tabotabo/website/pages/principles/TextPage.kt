@@ -172,7 +172,7 @@ private fun ScaleRow(role: TypeRole, phone: Boolean) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 sample(Modifier.weight(1f))
                 Spacer(Modifier.width(TabotaboTheme.dimensions.spacing.l))
-                info(Modifier.width(220.dp), TextAlign.End)
+                info(Modifier.width(240.dp), TextAlign.End)
             }
         }
     }
@@ -238,7 +238,7 @@ private fun PlaygroundSection(hueState: HueState) {
 
     SubSection(title = { UnfocusedText("Try"); FocusedText("it") }) {
         Paragraph { +"Write a headline with %s where the key phrase goes, then pick the phrase and a size." }
-        Column(Modifier.padding(top = spacing.l).widthIn(max = 560.dp), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
+        Column(Modifier.padding(top = spacing.l).widthIn(max = 512.dp), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
             PlaygroundField("Headline", template, { template = it.take(PLAYGROUND_MAX_CHARS) }, isError = placeholders != 1)
             if (placeholders != 1) {
                 Text(
@@ -264,7 +264,7 @@ private fun PlaygroundSection(hueState: HueState) {
             TabotaboCard(Modifier.fillMaxWidth()) {
                 Text("Plain text stays Regular, like this card.", color = TabotaboTheme.colors.accent, style = MaterialTheme.typography.bodyMedium)
             }
-            SecondaryButton("Replay", onClick = { replay++ }, modifier = Modifier.widthIn(max = 200.dp))
+            SecondaryButton("Replay", onClick = { replay++ }, modifier = Modifier.widthIn(max = 180.dp))
         }
     }
 }

@@ -12,8 +12,8 @@ class DimensionsTest {
     }
 
     @Test
-    fun expandedScalesSpacingByOneAndAHalf() {
-        assertEquals(Spacing(6.dp, 12.dp, 18.dp, 24.dp, 36.dp), TabotaboDimensions.default(SizeClass.Expanded).spacing)
+    fun expandedUsesTheLargerSpacingScale() {
+        assertEquals(Spacing(6.dp, 12.dp, 16.dp, 24.dp, 36.dp), TabotaboDimensions.default(SizeClass.Expanded).spacing)
     }
 
     @Test
@@ -39,17 +39,17 @@ class DimensionsTest {
     }
 
     @Test
-    fun marginsAreAFractionOfTheShorterSide() {
+    fun marginsAreAFractionOfTheShorterSideOnTheScale() {
         val dimensions = TabotaboDimensions()
-        assertEquals(32f, dimensions.horizontalMargin(400.dp, isLandscape = false).value, 0.01f)
-        assertEquals(56f, dimensions.horizontalMargin(400.dp, isLandscape = true).value, 0.01f)
+        assertEquals(32.dp, dimensions.horizontalMargin(390.dp, isLandscape = false)) // 8% is 31.2
+        assertEquals(60.dp, dimensions.horizontalMargin(400.dp, isLandscape = true)) // 14% is 56
     }
 
     @Test
-    fun webPaddingIsClamped() {
-        assertEquals(20.dp, webHorizontalPadding(200.dp))
-        assertEquals(60f, webHorizontalPadding(1000.dp).value, 0.01f)
-        assertEquals(96.dp, webHorizontalPadding(3000.dp))
+    fun webPaddingIsClampedAndOnTheScale() {
+        assertEquals(16.dp, webHorizontalPadding(200.dp))
+        assertEquals(36.dp, webHorizontalPadding(600.dp))
+        assertEquals(64.dp, webHorizontalPadding(3000.dp))
     }
 }
 

@@ -146,16 +146,16 @@ public object TabotaboButtonDefaults {
         @Composable @ReadOnlyComposable get() = RoundedCornerShape(TabotaboTheme.dimensions.buttonCorner)
 
     /** Outline width. */
-    public val BorderWidth: Dp = 1.5.dp
+    public val BorderWidth: Dp = 1.dp
 
     /** Minimum button height. */
-    public val MinHeight: Dp = 52.dp
+    public val MinHeight: Dp = 48.dp
 
     /** Padding around the button content. */
-    public val ContentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 14.dp)
+    public val ContentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
 
     /** Size of leading / trailing icons. */
-    public val IconSize: Dp = 20.dp
+    public val IconSize: Dp = 16.dp
 
     /** Gap between an icon and the label. */
     public val IconSpacing: Dp = 8.dp
@@ -302,7 +302,7 @@ private fun RowScope.ButtonLabel(
 
 /**
  * Stacks buttons vertically, each full width within the stack, with the theme's medium spacing
- * between them. [maxWidth] caps the width on wide / web layouts (skill: ~480dp).
+ * between them. [maxWidth] caps the width on wide / web layouts (512dp in [com.tabotabo.ui.layout.ScreenScaffold]).
  *
  * @param alignment Where a width-capped stack sits in the available width: centred by default,
  *   or e.g. [Alignment.Start] to line up with left-aligned content such as an article.

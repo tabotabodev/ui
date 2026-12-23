@@ -58,6 +58,7 @@ fun App() {
 5. **Left-aligned** text, titles, cards and lists. Center only buttons and a screen's single focal object.
 6. **No layout shifts.** Reserve space for text that changes length (`minLines`) and for things that come and go.
 7. **Motion is expected but purposeful:** typewriter headlines, pop-in values, animated highlights, a pulse while working, and a bounce only for celebrations.
+8. **Every size is on one scale.** Prefer the spacing tokens. For any other `dp`, use a power of two (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024) and, if none fits, an anti-prime (6, 12, 24, 36, 48, 60, 120, 180, 240, 360, 720). Round computed sizes with `DimensionScale.nearest(size)`. Font sizes (use the type roles) and the 600dp tablet breakpoint are exempt.
 
 ## Which API for which need
 
