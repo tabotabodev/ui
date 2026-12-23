@@ -9,11 +9,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -127,13 +128,12 @@ public fun ColorSetting(
 }
 
 /**
- * Slider over the color wheel that picks a [hue].
+ * Slider over the color wheel that picks a [hue], and follows it when it changes elsewhere.
  *
  * @param onHueChange Called continuously while dragging.
  * @param onHueChangeFinished Called once when a drag, tap or key press ends; a good time to save.
  * @param contentDescription What the slider sets, for accessibility services.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 public fun HueSlider(
     hue: Hue,
@@ -142,11 +142,12 @@ public fun HueSlider(
     onHueChangeFinished: () -> Unit = {},
     contentDescription: String = "Hue",
 ) {
+    val state = remember { SliderState(hue.degrees, trackRange = 0f..LAST_DEGREE) }
+    state.value = hue.degrees // rememberSliderState would keep the first hue and miss later changes.
     Slider(
-        value = hue.degrees,
+        state = state,
         onValueChange = { onHueChange(Hue(it)) },
         onValueChangeFinished = onHueChangeFinished,
-        valueRange = 0f..LAST_DEGREE,
         modifier = modifier.fillMaxWidth().semantics {
             this.contentDescription = contentDescription
             stateDescription = "${hue.degrees.roundToInt()}°"

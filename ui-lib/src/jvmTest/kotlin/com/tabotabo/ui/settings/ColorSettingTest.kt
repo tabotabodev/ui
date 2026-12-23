@@ -1,6 +1,7 @@
 package com.tabotabo.ui.settings
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsSelected
@@ -50,6 +51,17 @@ class ColorSettingTest {
         onNodeWithContentDescription("Shuffle colors").performClick()
         onNodeWithText("Random").assertExists()
         runOnIdle { assertEquals(listOf(ColorChoice.Custom(Hue(120f)), ColorChoice.Random), reported) }
+    }
+
+    /** The thumb has to move when the hue changes without the slider being touched, e.g. by a shuffle. */
+    @Test
+    fun sliderFollowsAHueSetElsewhere() = runComposeUiTest {
+        val hueState = HueState(ColorChoice.Custom(Hue(40f)))
+        reportedChoices(hueState)
+        runOnIdle { hueState.hue = Hue(200f) }
+        waitForIdle()
+        val progress = onNodeWithContentDescription("Hue").fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(200f, progress.current, 0.5f)
     }
 
     @Test
