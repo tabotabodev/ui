@@ -42,7 +42,6 @@ public data class Spacing(
  * @property cardCorner Corner radius of cards and buttons.
  * @property outlineWidth Resting outline width.
  * @property highlightOutlineWidth Outline width when highlighted.
- * @property glowRadius Elevation of the colored glow on highlighted cards.
  * @property portraitMarginFraction Side margin as a fraction of the shorter screen side (0.08).
  * @property landscapeMarginFraction Same in landscape (0.14).
  */
@@ -52,7 +51,6 @@ public data class TabotaboDimensions(
     val cardCorner: Dp = 12.dp,
     val outlineWidth: Dp = 1.5.dp,
     val highlightOutlineWidth: Dp = 2.dp,
-    val glowRadius: Dp = 16.dp,
     val portraitMarginFraction: Float = 0.08f,
     val landscapeMarginFraction: Float = 0.14f,
 ) {

@@ -29,9 +29,9 @@ import com.tabotabo.ui.button.IconAction
 import com.tabotabo.ui.button.PrimaryButton
 import com.tabotabo.ui.button.SecondaryButton
 import com.tabotabo.ui.color.HueState
-import com.tabotabo.ui.surface.GlowCard
 import com.tabotabo.ui.surface.SelectablePill
 import com.tabotabo.ui.surface.SelectablePillRow
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.TabotaboDialog
 import com.tabotabo.ui.surface.Tag
 import com.tabotabo.ui.text.Subtitle
@@ -53,9 +53,8 @@ import com.tabotabo.website.ThemePreview
 internal fun SurfacesPage(hueState: HueState) {
     SitePageScaffold(page = SitePage.Surfaces) {
         Paragraph {
-            +"Cards and buttons are thin outlines one step off the background. Nothing casts a shadow at rest. Only the "
-            +"one thing that needs attention lights up: its outline turns primary and may glow. The code for each "
-            +"component is on the "
+            +"Cards and buttons are thin outlines one step off the background. Nothing casts a shadow. Only the one "
+            +"thing that needs attention stands out: its outline turns primary. The code for each component is on the "
             link("Components", SitePage.Components)
             +" page."
         }
@@ -74,32 +73,32 @@ internal fun SurfacesPage(hueState: HueState) {
 private fun CardsSection(hueState: HueState) {
     SubSection(title = { FocusedText("Cards") }) {
         Paragraph {
-            +"A card is the surface color with a 1.5dp outline and 12dp corners. Highlighting one changes three things "
-            +"together. Use the glow sparingly: for the one card that needs attention, never for every selected item."
+            +"A card is the surface color with a 1.5dp outline and 12dp corners. Highlighting one turns the "
+            +"outline primary and makes it slightly thicker."
         }
         SpecTable(
-            headers = listOf("State", "Fill", "Outline", "Glow"),
+            headers = listOf("State", "Fill", "Outline"),
             rows = listOf(
-                listOf("Resting", "surface", "outline, 1.5dp", "none"),
-                listOf("Highlighted", "surface", "primary, 2dp", "16dp in primary, optional"),
+                listOf("Resting", "surface", "outline, 1.5dp"),
+                listOf("Highlighted", "surface", "primary, 2dp"),
             ),
-            weights = listOf(1f, 1f, 1.2f, 1.4f),
+            weights = listOf(1f, 1f, 1.2f),
         )
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
-        CodeHint("highlight: outline to primary · width 1.5dp to 2dp · glow 0 to 16dp   // all over 250 ms")
+        CodeHint("highlight: outline to primary · width 1.5dp to 2dp   // both over 250 ms")
         ThemePreview(hueState) {
             var highlighted by remember { mutableStateOf(true) }
-            GlowCard(Modifier.fillMaxWidth()) {
+            TabotaboCard(Modifier.fillMaxWidth()) {
                 Text("Resting card", color = TabotaboTheme.colors.accent, style = TabotaboTheme.typography.labelLarge)
                 Subtitle("Surface fill, soft outline.", maxLines = Int.MAX_VALUE)
             }
-            GlowCard(Modifier.fillMaxWidth(), highlighted = highlighted, onClick = { highlighted = !highlighted }) {
+            TabotaboCard(Modifier.fillMaxWidth(), highlighted = highlighted, onClick = { highlighted = !highlighted }) {
                 Text(
                     if (highlighted) "Highlighted card" else "Tap to highlight",
                     color = TabotaboTheme.colors.accent,
                     style = TabotaboTheme.typography.labelLarge,
                 )
-                Subtitle("Primary outline and glow. Tap to switch.", maxLines = Int.MAX_VALUE)
+                Subtitle("Primary outline. Tap to switch.", maxLines = Int.MAX_VALUE)
             }
         }
     }
@@ -173,7 +172,7 @@ private fun PillsSection(hueState: HueState) {
     SubSection(title = { UnfocusedText("Pills and"); FocusedText("tags") }) {
         Paragraph {
             +"Pills pick one of two or three options, side by side at equal widths. The selected one is outlined in "
-            +"primary, without glow. Tags only label things, so they must never look tappable."
+            +"primary. Tags only label things, so they must never look tappable."
         }
         SpecTable(
             headers = listOf("Element", "Outline", "Label"),

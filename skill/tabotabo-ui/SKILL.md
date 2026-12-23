@@ -1,6 +1,6 @@
 ---
 name: tabotabo-ui
-description: Build Compose Multiplatform or Jetpack Compose UIs with the Tabotabo UI design system (io.github.tabotabodev:tabotabo-ui). Use when adding the dependency, theming an app with TabotaboTheme, or building screens from its emphasis text, outlined buttons, glow cards, pills, ScreenScaffold layouts, motion and settings components, and whenever a project already depends on tabotabo-ui, even if the request doesn't name the library.
+description: Build Compose Multiplatform or Jetpack Compose UIs with the Tabotabo UI design system (io.github.tabotabodev:tabotabo-ui). Use when adding the dependency, theming an app with TabotaboTheme, or building screens from its emphasis text, outlined buttons and cards, pills, ScreenScaffold layouts, motion and settings components, and whenever a project already depends on tabotabo-ui, even if the request doesn't name the library.
 ---
 
 # Tabotabo UI
@@ -54,7 +54,7 @@ fun App() {
 1. **Montserrat only.** Weight and color create hierarchy. Use `TabotaboTheme.typography` roles (`heroTitle`, `headline`, `screenTitle`, `body`, `caption`, `label`, `buttonLabel`, `footnote`, `factTitle`); never set a font per element.
 2. **Headlines emphasise a key phrase:** every hero, headline and title is Light + Bold: baseline words in Light and the accent color, the key phrase in Bold and primary. A single-word title is emphasised whole.
 3. **One hue.** Use the color roles: `background`, `surface`, `primary`, `accent` (baseline text), `muted` (subtitles), `outline` (soft card / dialog / tag borders), `outlineStrong` (3:1 borders of interactive controls), `disabled`. Error colors are Material's own (`MaterialTheme.colorScheme.error`). Don't hard-code colors. For things that must be told apart (people, chart series), use `colors.distinct(index)`.
-4. **Outlined, not elevated.** No resting shadows, gradients, illustrations or decorative icons. Glow is reserved for the one thing that needs attention; use `GlowCard(glow = false)` for a border-only highlight.
+4. **Outlined, not elevated.** No shadows, glows, gradients, illustrations or decorative icons. To draw attention to a card, highlight it: `TabotaboCard(highlighted = true)` turns its outline primary.
 5. **Left-aligned** text, titles, cards and lists. Center only buttons and a screen's single focal object.
 6. **No layout shifts.** Reserve space for text that changes length (`minLines`) and for things that come and go.
 7. **Motion is expected but purposeful:** typewriter headlines, pop-in values, animated highlights, a pulse while working, and a bounce only for celebrations.
@@ -72,16 +72,16 @@ fun App() {
 | Title/value fact ("App version" / "1.2.0") | `Fact(title, value)` |
 | Main / secondary actions | `ActionStack { PrimaryButton(text, onClick); SecondaryButton(text, onClick) }` |
 | Bare icon action (back, info, gear) | `IconAction(onClick, contentDescription) { icon }` |
-| Card | `GlowCard(highlighted, onClick) { … }` |
+| Card | `TabotaboCard(highlighted, onClick) { … }` |
 | 2–3 way choice | `SelectablePillRow(options, selected, onSelect, label)` |
 | Small status label ("Beta", "New") | `Tag(text, color)` |
 | Dialog | `TabotaboDialog(onDismissRequest, confirmText, onConfirm, dismissText) { title DSL } { content }` |
-| List of cards | `CardList(items, key) { item -> GlowCard { … } }` inside the scaffold's content |
+| List of cards | `CardList(items, key) { item -> TabotaboCard { … } }` inside the scaffold's content |
 | Changing value that should pop in | `PopInContent(targetState = value) { Text("$it") }` |
 | Working / thinking label | `Modifier.pulse(active)` |
 | Celebration (a milestone) | `Modifier.celebrate(trigger)` |
 | Settings screen pieces | `AppearanceSetting`, `ShuffleColorsButton(hueState)`, `SettingsSection`, `Fact` |
-| Custom outlined / glowing shape | `Modifier.glowOutline(color, width, shape, glowRadius)` |
+| Custom outlined shape | `Modifier.outlined(color, width, shape)` |
 | Reduced motion | `TabotaboTheme(motion = TabotaboMotion.Reduced)` |
 | Tablet spacing | `TabotaboTheme(dimensions = TabotaboDimensions.default(SizeClass.Expanded))` |
 
@@ -101,7 +101,7 @@ fun PlanScreen(onBack: () -> Unit, onContinue: () -> Unit, isWeb: Boolean) {
         actions = { PrimaryButton("Continue", onClick = onContinue) },
     ) {
         CardList(items = destinations, key = { it.id }) { place ->
-            GlowCard(Modifier.fillMaxWidth(), highlighted = place == selected, onClick = { selected = place }) {
+            TabotaboCard(Modifier.fillMaxWidth(), highlighted = place == selected, onClick = { selected = place }) {
                 Text(place.name, color = TabotaboTheme.colors.accent, style = TabotaboTheme.typography.labelLarge)
                 Subtitle(place.summary)
             }

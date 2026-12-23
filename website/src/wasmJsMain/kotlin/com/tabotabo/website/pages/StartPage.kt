@@ -17,7 +17,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.button.ActionStack
 import com.tabotabo.ui.button.SecondaryButton
-import com.tabotabo.ui.surface.GlowCard
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.text.Subtitle
 import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.website.API_URL
@@ -162,7 +162,7 @@ private fun NextSection() {
             destinations.chunked(columns).forEach { row ->
                 Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(spacing.m)) {
                     row.forEach { (title, description, url) ->
-                        GlowCard(modifier = Modifier.weight(1f).fillMaxHeight(), onClick = { uriHandler.openUri(url) }) {
+                        TabotaboCard(modifier = Modifier.weight(1f).fillMaxHeight(), onClick = { uriHandler.openUri(url) }) {
                             Text(title, color = TabotaboTheme.colors.primary, style = TabotaboTheme.typography.labelLarge)
                             Subtitle(description, maxLines = Int.MAX_VALUE)
                         }

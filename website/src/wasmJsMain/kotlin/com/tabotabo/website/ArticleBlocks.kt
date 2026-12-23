@@ -31,7 +31,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.tabotabo.ui.surface.GlowCard
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.text.EmphasisText
 import com.tabotabo.ui.text.EmphasisTextScope
 import com.tabotabo.ui.theme.TabotaboTheme
@@ -180,7 +180,7 @@ private fun LabeledPanel(label: String, modifier: Modifier = Modifier, content: 
 /** The outlined card a live example renders into. */
 @Composable
 private fun OutputCard(content: @Composable ColumnScope.() -> Unit) {
-    GlowCard(modifier = Modifier.fillMaxWidth()) {
+    TabotaboCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(TabotaboTheme.dimensions.spacing.m), content = content)
     }
 }
@@ -206,7 +206,7 @@ internal fun SpecTable(
     if (LocalPhoneLayout.current) {
         Column(modifier.fillMaxWidth().padding(top = spacing.l), verticalArrangement = Arrangement.spacedBy(spacing.s)) {
             rows.forEach { row ->
-                GlowCard(Modifier.fillMaxWidth()) {
+                TabotaboCard(Modifier.fillMaxWidth()) {
                     Text(row.first(), color = colors.accent, style = typography.labelLarge)
                     row.drop(1).forEachIndexed { index, cell ->
                         Spacer(Modifier.height(spacing.s))

@@ -26,14 +26,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.tabotabo.ui.text.EmphasisText
 import com.tabotabo.ui.text.EmphasisTextScope
@@ -47,19 +45,16 @@ import com.tabotabo.ui.typography.label
 private val PillShape = RoundedCornerShape(percent = 50)
 
 /**
- * Outlined card: the theme's `surface` fill with a thin outline and no resting shadow. When
- * [highlighted], the outline animates to [highlightColor] at the highlight width.
+ * Outlined card: the theme's `surface` fill with a thin outline and no shadow. When [highlighted],
+ * the outline animates to [highlightColor] at the highlight width.
  *
- * @param glow Colored shadow that fades in while [highlighted]. On by default; pass `false` for a
- * border-only highlight. Use glow sparingly, for the one thing that needs attention.
  * @param onClick Non-null makes the card clickable (with ripple and button semantics).
  */
 @Composable
-public fun GlowCard(
+public fun TabotaboCard(
     modifier: Modifier = Modifier,
     highlighted: Boolean = false,
     highlightColor: Color = TabotaboTheme.colors.primary,
-    glow: Boolean = true,
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     shape: Shape = RoundedCornerShape(TabotaboTheme.dimensions.cardCorner),
@@ -74,13 +69,10 @@ public fun GlowCard(
     val outlineWidth by animateDpAsState(
         if (highlighted) dimensions.highlightOutlineWidth else dimensions.outlineWidth, tween(millis), label = "cardOutlineWidth",
     )
-    val glowRadius by animateDpAsState(
-        if (highlighted && glow) dimensions.glowRadius else 0.dp, tween(millis), label = "cardGlow",
-    )
 
     Column(
         modifier = modifier
-            .glowOutline(outlineColor, outlineWidth, shape, glowRadius, fill = TabotaboTheme.colors.surface)
+            .outlined(outlineColor, outlineWidth, shape, fill = TabotaboTheme.colors.surface)
             .then(
                 if (onClick != null) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick) else Modifier,
             )
@@ -89,28 +81,20 @@ public fun GlowCard(
     )
 }
 
-/**
- * The outline / glow drawing as a reusable modifier, for custom shapes: an optional colored
- * shadow of [glowRadius], then [shape] clipped and outlined in [color] at [width].
- */
-public fun Modifier.glowOutline(
-    color: Color,
-    width: Dp,
-    shape: Shape,
-    glowRadius: Dp = 0.dp,
-): Modifier = glowOutline(color, width, shape, glowRadius, fill = Color.Unspecified)
+/** The card outline as a reusable modifier, for custom shapes: clips to [shape] and outlines it in [color] at [width]. */
+public fun Modifier.outlined(color: Color, width: Dp, shape: Shape): Modifier =
+    outlined(color, width, shape, fill = Color.Unspecified)
 
-/** [glowOutline] that also fills the clipped [shape] with [fill] (skipped when unspecified). */
-internal fun Modifier.glowOutline(color: Color, width: Dp, shape: Shape, glowRadius: Dp, fill: Color): Modifier =
+/** [outlined] that also fills the clipped [shape] with [fill] (skipped when unspecified). */
+internal fun Modifier.outlined(color: Color, width: Dp, shape: Shape, fill: Color): Modifier =
     this
-        .then(if (glowRadius > 0.dp) Modifier.shadow(glowRadius, shape, ambientColor = color, spotColor = color) else Modifier)
         .clip(shape)
         .then(if (fill != Color.Unspecified) Modifier.background(fill) else Modifier)
         .border(width, color, shape)
 
 /**
- * One pill in a 2–3 way choice: selected = primary outline and label, no glow; unselected =
- * `outlineStrong` outline (3:1, so the control is recognisable) and `muted` label.
+ * One pill in a 2–3 way choice: selected = primary outline and label; unselected = `outlineStrong`
+ * outline (3:1, so the control is recognisable) and `muted` label.
  */
 @Composable
 public fun SelectablePill(
@@ -135,12 +119,11 @@ public fun SelectablePill(
     )
     Box(
         modifier = modifier
-            .glowOutline(
+            .outlined(
                 outline,
                 if (selected) dimensions.highlightOutlineWidth else dimensions.outlineWidth,
                 PillShape,
                 fill = colors.surface,
-                glowRadius = 0.dp,
             )
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = dimensions.spacing.l, vertical = dimensions.spacing.m),
@@ -221,12 +204,11 @@ public fun TabotaboDialog(
     Dialog(onDismissRequest = onDismissRequest) {
         Column(
             modifier = modifier
-                .glowOutline(
+                .outlined(
                     TabotaboTheme.colors.outline,
                     dimensions.outlineWidth,
                     RoundedCornerShape(dimensions.cardCorner),
                     fill = TabotaboTheme.colors.surface,
-                    glowRadius = 0.dp,
                 )
                 .padding(dimensions.spacing.xl),
         ) {

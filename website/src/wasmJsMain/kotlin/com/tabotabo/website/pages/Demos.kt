@@ -33,7 +33,7 @@ import com.tabotabo.ui.layout.ScreenScaffold
 import com.tabotabo.ui.motion.PopInContent
 import com.tabotabo.ui.motion.celebrate
 import com.tabotabo.ui.motion.pulse
-import com.tabotabo.ui.surface.GlowCard
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.text.EmphasisTextScope
 import com.tabotabo.ui.text.TypewriterText
 import com.tabotabo.ui.text.rememberTypewriterState
@@ -71,10 +71,9 @@ internal fun PhoneFrame() {
                     verticalArrangement = Arrangement.spacedBy(TabotaboTheme.dimensions.spacing.s),
                 ) {
                     destinations.forEach { (place, note) ->
-                        GlowCard(
+                        TabotaboCard(
                             modifier = Modifier.fillMaxWidth(),
                             highlighted = place == selected,
-                            glow = false,
                             onClick = { selected = place },
                         ) {
                             Text(place, color = TabotaboTheme.colors.accent, style = TabotaboTheme.typography.labelLarge)
@@ -103,7 +102,7 @@ internal fun TypewriterDemo(content: EmphasisTextScope.() -> Unit) {
 @Composable
 internal fun CounterDemo() {
     var count by remember { mutableIntStateOf(0) }
-    GlowCard(modifier = Modifier.fillMaxWidth(), onClick = { count++ }) {
+    TabotaboCard(modifier = Modifier.fillMaxWidth(), onClick = { count++ }) {
         Text("Tap to count", color = TabotaboTheme.colors.muted, style = TabotaboTheme.typography.labelMedium)
         PopInContent(targetState = count, modifier = Modifier.celebrate(count / 5), contentAlignment = Alignment.CenterStart) {
             Text("$it", color = TabotaboTheme.colors.primary, style = TabotaboTheme.typography.displayLarge)
@@ -126,11 +125,11 @@ internal fun ThinkingLabel() {
     }
 }
 
-/** A card that switches between resting and highlighted (with glow) when tapped. */
+/** A card that switches between resting and highlighted when tapped. */
 @Composable
 internal fun HighlightDemo(title: String = "Weekend in Lisbon", note: String = "4 days · 2 travellers") {
     var highlighted by remember { mutableStateOf(true) }
-    GlowCard(
+    TabotaboCard(
         modifier = Modifier.fillMaxWidth(),
         highlighted = highlighted,
         onClick = { highlighted = !highlighted },

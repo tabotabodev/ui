@@ -43,8 +43,8 @@ import com.tabotabo.ui.color.TabotaboColors
 import com.tabotabo.ui.color.contrastRatio
 import com.tabotabo.ui.color.tabotaboColors
 import com.tabotabo.ui.settings.ShuffleColorsButton
-import com.tabotabo.ui.surface.GlowCard
 import com.tabotabo.ui.surface.SelectablePillRow
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.Tag
 import com.tabotabo.ui.text.Fact
 import com.tabotabo.ui.text.ScreenTitle
@@ -131,7 +131,7 @@ internal fun ColorPage(hueState: HueState) {
 private fun HueControl(hueState: HueState) {
     val spacing = TabotaboTheme.dimensions.spacing
     val degrees = hueState.hue.degrees
-    GlowCard(Modifier.fillMaxWidth().padding(top = spacing.l)) {
+    TabotaboCard(Modifier.fillMaxWidth().padding(top = spacing.l)) {
         Text("h = ${degrees.roundToInt()}°", color = TabotaboTheme.colors.accent, style = TabotaboTheme.typography.titleMedium)
         Slider(
             value = degrees,
@@ -219,7 +219,7 @@ private fun RoleRow(role: RoleSpec, light: TabotaboColors, dark: TabotaboColors)
 @Composable
 private fun RoleCard(role: RoleSpec, light: TabotaboColors, dark: TabotaboColors) {
     val spacing = TabotaboTheme.dimensions.spacing
-    GlowCard(Modifier.fillMaxWidth()) {
+    TabotaboCard(Modifier.fillMaxWidth()) {
         RoleName(role)
         Spacer(Modifier.height(spacing.m))
         ModeResult(role, light, isDark = false)
@@ -360,13 +360,13 @@ private fun SettingsMock() {
     var appearance by remember { mutableStateOf("System") }
     ScreenTitle(animate = false) { FocusedText("Settings") }
     Subtitle("Make it yours. Colors change every launch.", maxLines = Int.MAX_VALUE)
-    GlowCard(Modifier.fillMaxWidth()) {
+    TabotaboCard(Modifier.fillMaxWidth()) {
         Text("Appearance", color = colors.accent, style = TabotaboTheme.typography.labelLarge)
         Subtitle("Pick light or dark, or follow your device.", maxLines = Int.MAX_VALUE)
         Spacer(Modifier.height(spacing.m))
         SelectablePillRow(listOf("Light", "Dark", "System"), appearance, { appearance = it }, label = { it })
     }
-    GlowCard(Modifier.fillMaxWidth(), highlighted = true) {
+    TabotaboCard(Modifier.fillMaxWidth(), highlighted = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Shuffle colors", Modifier.weight(1f), color = colors.accent, style = TabotaboTheme.typography.labelLarge)
             Tag("New", color = colors.primary)

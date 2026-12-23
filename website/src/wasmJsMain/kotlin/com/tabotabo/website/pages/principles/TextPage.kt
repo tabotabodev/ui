@@ -28,8 +28,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.button.SecondaryButton
 import com.tabotabo.ui.color.HueState
-import com.tabotabo.ui.surface.GlowCard
 import com.tabotabo.ui.surface.SelectablePillRow
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.text.EmphasisText
 import com.tabotabo.ui.text.EmphasisTextScope
 import com.tabotabo.ui.text.Subtitle
@@ -261,7 +261,7 @@ private fun PlaygroundSection(hueState: HueState) {
             }
             TypewriterText(state = rememberTypewriterState(key = replay), style = style, content = line)
             Subtitle("A muted subtitle sits right underneath.", maxLines = Int.MAX_VALUE)
-            GlowCard(Modifier.fillMaxWidth()) {
+            TabotaboCard(Modifier.fillMaxWidth()) {
                 Text("Plain text stays Regular, like this card.", color = TabotaboTheme.colors.accent, style = MaterialTheme.typography.bodyMedium)
             }
             SecondaryButton("Replay", onClick = { replay++ }, modifier = Modifier.widthIn(max = 200.dp))

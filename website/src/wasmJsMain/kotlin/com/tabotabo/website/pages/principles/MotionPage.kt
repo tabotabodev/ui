@@ -46,7 +46,7 @@ internal fun MotionPage() {
         }
 
         SubSection(title = { UnfocusedText("Highlights"); FocusedText("fade") }) {
-            Paragraph { +"Outlines, widths and glow animate between resting and highlighted. Tap the card." }
+            Paragraph { +"Outline color and width animate between resting and highlighted. Tap the card." }
             Spacer(Modifier.height(spacing.l))
             HighlightDemo()
         }
@@ -63,7 +63,7 @@ internal fun MotionPage() {
                 headers = listOf("Token", "Default", "Reduced motion", "Used by"),
                 rows = listOf(
                     listOf("typewriterCharDelay", "35 ms per letter", "0", "Titles and status headlines"),
-                    listOf("highlightMillis", "250 ms", "0", "Outlines, glow, button and pill colors"),
+                    listOf("highlightMillis", "250 ms", "0", "Outlines, button and pill colors"),
                     listOf("crossfadeMillis", "200 ms", "0", "Fades between states"),
                     listOf("popIn", "Spring from 80% scale", "Instant", "A value that changes"),
                     listOf("celebrate", "Bouncy spring to 115%", "Instant", "Real milestones only"),

@@ -47,7 +47,7 @@ private const val PULSE_HALF_CYCLE_MILLIS = 700
  *
  * @property enabled False turns every animation off (e.g. when the OS asks to reduce motion).
  * @property typewriterCharDelay Delay per character of a typewriter reveal.
- * @property highlightMillis Duration of outline / glow / color changes on highlight.
+ * @property highlightMillis Duration of outline / color changes on highlight.
  * @property crossfadeMillis Duration of fades between states.
  * @property popIn Scale spec of a value "popping" in.
  * @property celebrate Scale spec of a celebratory bounce.

@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.tabotabo.ui.surface.GlowCard
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.text.EmphasisText
 import com.tabotabo.ui.text.Subtitle
 import com.tabotabo.ui.theme.TabotaboTheme
@@ -46,7 +46,7 @@ private class Topic(val page: SitePage, val summary: String, val sample: @Compos
 private val Topics = listOf(
     Topic(SitePage.Color, "Every color comes from one random hue, and text is always readable.") { SwatchStrip() },
     Topic(SitePage.Text, "Montserrat only. Light words with the key phrase in Bold and the primary color.") { TextSample() },
-    Topic(SitePage.Surfaces, "Cards and buttons are outlines. Glow only for the one thing that needs attention.") { SurfaceSample() },
+    Topic(SitePage.Surfaces, "Cards and buttons are outlines. Only what needs attention turns primary.") { SurfaceSample() },
     Topic(SitePage.Layout, "Left-aligned content on a fixed spacing scale, and nothing jumps.") { SpacingSample() },
     Topic(SitePage.Motion, "Expected but quiet: text types in, values pop in, work pulses.") { ThinkingLabel() },
 )
@@ -99,7 +99,7 @@ private fun TopicCard(topic: Topic, modifier: Modifier) {
     val navigate = LocalNavigate.current
     val colors = TabotaboTheme.colors
     val spacing = TabotaboTheme.dimensions.spacing
-    GlowCard(modifier = modifier, onClick = { navigate(topic.page) }) {
+    TabotaboCard(modifier = modifier, onClick = { navigate(topic.page) }) {
         Text(topic.page.navLabel, color = colors.accent, style = TabotaboTheme.typography.titleMedium)
         Spacer(Modifier.height(spacing.xs))
         Subtitle(topic.summary, maxLines = Int.MAX_VALUE)

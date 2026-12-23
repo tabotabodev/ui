@@ -2,7 +2,7 @@
 
 # Tabotabo UI
 
-A Compose Multiplatform design system: one random hue per session, Montserrat type with bold-in-primary key phrases, outlined cards that glow when highlighted, and typewriter headlines.
+A Compose Multiplatform design system: one random hue per session, Montserrat type with bold-in-primary key phrases, outlined cards, and typewriter headlines.
 
 **[Website](https://tabotabodev.github.io/ui/)** · **[Live showcase](https://tabotabodev.github.io/ui/showcase/)** · **[API reference](https://tabotabodev.github.io/ui/api/)** (always the latest `main`)
 
@@ -219,7 +219,7 @@ Long labels scroll as a marquee instead of wrapping. Override colors with `Tabot
 ### Surfaces: `surface`
 
 ```kotlin
-GlowCard(highlighted = isSelected, onClick = { select() }) {   // outline turns primary and glows when highlighted; glow = false for border only
+TabotaboCard(highlighted = isSelected, onClick = { select() }) {   // outline turns primary when highlighted
     Text("Card content")
 }
 
@@ -231,7 +231,7 @@ SelectablePillRow(                                  // selected: primary outline
 )
 
 Tag("Beta")                                        // tiny display-only pill
-Modifier.glowOutline(color, 2.dp, shape, glowRadius = 16.dp)
+Modifier.outlined(color, 2.dp, shape)              // the card outline, for custom shapes
 
 TabotaboDialog(
     onDismissRequest = { show = false },

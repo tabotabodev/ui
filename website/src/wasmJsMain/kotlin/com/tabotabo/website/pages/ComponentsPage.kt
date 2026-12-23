@@ -49,7 +49,7 @@ internal fun ComponentsPage(hueState: HueState, appearance: Appearance, onAppear
         }
         TypewriterSection()
         ButtonsSection()
-        GlowCardsSection()
+        CardsSection()
         PillsSection()
         DialogsSection()
         ScreenLayoutsSection()
@@ -112,12 +112,12 @@ private fun ButtonsSection() {
 }
 
 @Composable
-private fun GlowCardsSection() {
-    SubSection(title = { FocusedText("Glow cards") }) {
-        Paragraph { +"Cards are outlines at rest. Highlight one and it turns primary and glows. Tap the card." }
+private fun CardsSection() {
+    SubSection(title = { FocusedText("Cards") }) {
+        Paragraph { +"Cards are thin outlines. Highlight one and its outline turns primary. Tap the card." }
         Example(
             code = """
-                GlowCard(
+                TabotaboCard(
                     highlighted = selected,
                     onClick = { selected = !selected },
                 ) {
@@ -125,7 +125,7 @@ private fun GlowCardsSection() {
                     Subtitle("4 days · 2 travellers")
                 }
             """,
-            apiPath = "com.tabotabo.ui.surface/-glow-card.html",
+            apiPath = "com.tabotabo.ui.surface/-tabotabo-card.html",
         ) {
             HighlightDemo()
         }

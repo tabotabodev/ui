@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.button.SecondaryButton
 import com.tabotabo.ui.layout.Spacing
-import com.tabotabo.ui.surface.GlowCard
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.text.TypewriterText
 import com.tabotabo.ui.text.rememberTypewriterState
 import com.tabotabo.ui.theme.TabotaboTheme
@@ -83,7 +83,7 @@ private fun SpacingSection() {
             +"(a shorter side of 600dp or more), every step grows by half."
         }
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.l))
-        GlowCard(Modifier.fillMaxWidth()) {
+        TabotaboCard(Modifier.fillMaxWidth()) {
             Column(verticalArrangement = Arrangement.spacedBy(TabotaboTheme.dimensions.spacing.m)) {
                 listOf("xs" to compact.xs, "s" to compact.s, "m" to compact.m, "l" to compact.l, "xl" to compact.xl).forEach { (name, size) ->
                     SpacingRow(name, size)
@@ -152,7 +152,7 @@ private fun NoShiftsSection() {
             +"two lines, so the button never moves however long the text is."
         }
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.l))
-        GlowCard(Modifier.fillMaxWidth()) {
+        TabotaboCard(Modifier.fillMaxWidth()) {
             TypewriterText(
                 state = rememberTypewriterState(key = index),
                 style = TabotaboTheme.typography.headlineSmall,

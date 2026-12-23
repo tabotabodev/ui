@@ -33,10 +33,10 @@ import com.tabotabo.ui.layout.ScreenScaffold
 import com.tabotabo.ui.motion.PopInContent
 import com.tabotabo.ui.motion.celebrate
 import com.tabotabo.ui.motion.pulse
-import com.tabotabo.ui.surface.GlowCard
 import com.tabotabo.ui.surface.SelectablePillRow
-import com.tabotabo.ui.surface.Tag
+import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.TabotaboDialog
+import com.tabotabo.ui.surface.Tag
 import com.tabotabo.ui.text.Subtitle
 import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.ui.typography.heroTitle
@@ -108,14 +108,14 @@ private fun CardHeading(title: String, description: String) {
     Subtitle(text = description)
 }
 
-/** A card that glows while highlighted; tapping toggles it. */
+/** A card whose outline turns primary while highlighted; tapping toggles it. */
 @Composable
 private fun HighlightCard() {
     var highlighted by rememberSaveable { mutableStateOf(false) }
-    GlowCard(modifier = Modifier.fillMaxWidth(), highlighted = highlighted, onClick = { highlighted = !highlighted }) {
+    TabotaboCard(modifier = Modifier.fillMaxWidth(), highlighted = highlighted, onClick = { highlighted = !highlighted }) {
         CardHeading(
             title = if (highlighted) "Highlighted" else "Outlined card",
-            description = "Tap to switch the outline to primary and glow.",
+            description = "Tap to switch the outline to primary.",
         )
     }
 }
@@ -125,7 +125,7 @@ private fun HighlightCard() {
 private fun ChoicesCard() {
     val options = listOf("Small", "Medium", "Large")
     var selected by rememberSaveable { mutableStateOf(options[1]) }
-    GlowCard(modifier = Modifier.fillMaxWidth()) {
+    TabotaboCard(modifier = Modifier.fillMaxWidth()) {
         CardHeading(title = "Selectable pills", description = "The selected one is outlined in primary.")
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
         SelectablePillRow(options = options, selected = selected, onSelect = { selected = it }, label = { it })
@@ -136,7 +136,7 @@ private fun ChoicesCard() {
 @Composable
 private fun CounterCard() {
     var count by rememberSaveable { mutableIntStateOf(0) }
-    GlowCard(modifier = Modifier.fillMaxWidth(), onClick = { count++ }) {
+    TabotaboCard(modifier = Modifier.fillMaxWidth(), onClick = { count++ }) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(text = "Pop-in values", color = TabotaboTheme.colors.accent, style = TabotaboTheme.typography.labelLarge)
             Tag(text = "New")
@@ -156,7 +156,7 @@ private fun CounterCard() {
 @Composable
 private fun DistinctColorsCard() {
     val colors = TabotaboTheme.colors
-    GlowCard(modifier = Modifier.fillMaxWidth()) {
+    TabotaboCard(modifier = Modifier.fillMaxWidth()) {
         CardHeading(title = "Distinct colors", description = "People and series step around the wheel.")
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
         Row(horizontalArrangement = Arrangement.spacedBy(TabotaboTheme.dimensions.spacing.s)) {
@@ -170,7 +170,7 @@ private fun DistinctColorsCard() {
 /** A pulsing "working" label. */
 @Composable
 private fun WorkingCard() {
-    GlowCard(modifier = Modifier.fillMaxWidth()) {
+    TabotaboCard(modifier = Modifier.fillMaxWidth()) {
         CardHeading(title = "Working labels", description = "A gentle pulse while something is in progress.")
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
         Row(verticalAlignment = Alignment.CenterVertically) {

@@ -37,7 +37,7 @@ PAGES = [
     ("principles/motion/", "Motion", "Purposeful", "motion",
      "Motion in Tabotabo UI: typewriter headlines, pop-ins, pulses and the occasional celebration."),
     ("components/", "Components", "A", "quick tour",
-     "A live tour of Tabotabo UI's components: buttons, glow cards, pills, dialogs, layouts and more."),
+     "A live tour of Tabotabo UI's components: buttons, cards, pills, dialogs, layouts and more."),
     ("start/", "Get started", "Add it in", "one line",
      "Add Tabotabo UI to a Compose Multiplatform or Android app, and teach Claude the system."),
 ]
