@@ -80,7 +80,7 @@ enum class AppearanceChoice { Light, Dark, System }
 @Composable
 fun App() {
     var appearance by rememberSaveable { mutableStateOf(AppearanceChoice.System) } // persist it your way
-    val hueState = rememberHueState() // a fresh random hue on every launch / page load
+    val hueState = rememberHueState() // a random hue on every launch; pass a saved ColorChoice to keep the user's
 
     TabotaboTheme(
         darkTheme = when (appearance) {
@@ -137,6 +137,7 @@ colors.distinct(index = 2)          // a distinct, readable color for people / s
 
 hueState.shuffle()                  // "Shuffle colors"
 hueState.hue = Hue(120f)            // set a specific hue, e.g. from a slider
+hueState.choice                     // what decides the hue: Random, Custom or Fixed
 Hue.random()                        // a random hue
 Color(0xFF14808C).toHue()           // the hue of a color; grays have none and give Hue(0f), red
 Hue(-30f).degrees                   // 330.0: any angle is normalised
@@ -357,10 +358,47 @@ AppearanceSetting(
     label = { it.name },
     title = "Appearance",
     description = "Pick light or dark, or follow your device.",
-    hueState = hueState,                            // adds a shuffle button on the same line
+    hueState = hueState,                            // adds the color controls; leave out for a fixed color
+    colorOptions = colorOptions,                    // your own colors, see below
+    onColorChoiceChange = { saveColor(it) },        // yours to save, see below
 )
 SettingsSection(title = "About") { Fact("App version", "1.0.0") }
 ```
+
+The color controls are a combo box, a shuffle button and a hue slider. The combo box shows what decides the color, a `ColorChoice`:
+
+| Choice | Shown as | Color |
+|---|---|---|
+| `ColorChoice.Random` (default) | Random | A new hue on every launch. Shuffling switches to it. |
+| `ColorChoice.Custom(hue)` | My choice | The hue the user set. Touching the slider switches to it. |
+| `ColorChoice.Fixed(id, hue, label)` | Your `label` | An option your app adds in `colorOptions`, such as its brand, or Material You with `dynamicDarkColorScheme(context).primary.toHue()` on Android 12+. |
+
+> **Your app saves the color, not the library.** The library tells you what was chosen and accepts it back, and forgets it when the app closes. If you don't save it, every launch is random again.
+
+```kotlin
+// Your own options, if you have any
+val colorOptions = listOf(ColorChoice.Fixed("brand", brandColor.toHue(), "Brand"))
+
+// Save it with whatever you use for preferences (`prefs` stands for yours)
+fun saveColor(choice: ColorChoice) = when (choice) {
+    ColorChoice.Random -> prefs.remove("color")
+    is ColorChoice.Custom -> prefs.putString("color", choice.hue.degrees.toString())
+    is ColorChoice.Fixed -> prefs.putString("color", choice.id)   // the id, as its hue may change
+}
+
+// Read it back, and pass it in at the root
+fun savedColor(): ColorChoice {
+    val saved = prefs.getString("color") ?: return ColorChoice.Random
+    return colorOptions.firstOrNull { it.id == saved }
+        ?: saved.toFloatOrNull()?.let { ColorChoice.Custom(Hue(it)) }
+        ?: ColorChoice.Random
+}
+
+val hueState = rememberHueState(savedColor())       // read once
+hueState.select(choice)                             // for a choice that loads later
+```
+
+`onColorChoiceChange` is called once per pick, shuffle or finished drag. If other controls change the color too, observe `hueState.choice` instead. `ColorSetting` is the same controls without the appearance, `HueSlider` is just the slider, and `ColorSettingLabels` holds every text.
 
 ---
 

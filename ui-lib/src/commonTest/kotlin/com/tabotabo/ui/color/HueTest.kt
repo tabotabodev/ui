@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class HueTest {
@@ -119,12 +120,48 @@ class HueStateTest {
     }
 
     @Test
-    fun saverRoundTripsTheHue() {
+    fun saverRoundTripsTheChoiceAndItsHue() {
         val scope = object : SaverScope {
             override fun canBeSaved(value: Any): Boolean = true
         }
-        val saved = with(HueState.Saver) { scope.save(HueState(Hue(123.5f))) }
-        val restored = HueState.Saver.restore(saved!!)
-        assertEquals(123.5f, restored!!.hue.degrees)
+        val choices = listOf(ColorChoice.Random, ColorChoice.Custom(Hue(123.5f)), ColorChoice.Fixed("brand", Hue(27f), "Brand"))
+        for (choice in choices) {
+            val state = HueState(choice)
+            val saved = with(HueState.Saver) { scope.save(state) }
+            val restored = HueState.Saver.restore(saved!!)!!
+            assertEquals(choice, restored.choice)
+            assertEquals(state.hue, restored.hue)
+        }
+    }
+
+    @Test
+    fun startsRandomByDefault() {
+        assertEquals(ColorChoice.Random, HueState().choice)
+        assertEquals(ColorChoice.Custom(Hue(100f)), HueState(Hue(100f)).choice)
+    }
+
+    @Test
+    fun settingTheHueIsACustomChoiceAndShufflingARandomOne() {
+        val state = HueState()
+        state.hue = Hue(40f)
+        assertEquals(ColorChoice.Custom(Hue(40f)), state.choice)
+        state.shuffle(Random(2))
+        assertEquals(ColorChoice.Random, state.choice)
+        assertTrue(state.hue.distanceTo(Hue(40f)) >= 45f - 0.001f)
+    }
+
+    @Test
+    fun selectAppliesAChoice() {
+        val brand = ColorChoice.Fixed("brand", Hue(27f))
+        val state = HueState()
+        state.select(brand)
+        assertEquals(brand, state.choice)
+        assertEquals(Hue(27f), state.hue)
+
+        state.select(ColorChoice.Random)
+        val random = state.hue
+        assertNotEquals(Hue(27f), random)
+        state.select(ColorChoice.Random)
+        assertEquals(random, state.hue, "already random, so the color stays")
     }
 }

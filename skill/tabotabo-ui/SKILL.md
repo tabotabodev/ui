@@ -45,8 +45,8 @@ fun App() {
 ```
 
 - **`darkTheme` is required.** The library never reads the OS setting and has no "System" value. The app resolves the user's choice.
-- **Persist the appearance choice, not the hue.** Every launch gets a new hue; `hueState.shuffle()` re-rolls it.
-- **Fixed color:** if the app has its own color, use `TabotaboTheme(hue = Hue(210f), darkTheme = …)` or `hue = brandColor.toHue()`, and leave out the color shuffle. Only the hue is taken, so `primary` is rarely the exact brand color.
+- **The app persists the appearance and the color; the library stores nothing.** `hueState.choice` is a `ColorChoice`: `Random` (default, a new hue per launch; `hueState.shuffle()` goes back to it), `Custom(hue)` ("My choice", set by the slider) or `Fixed(id, hue, label)` (the app's own option). Save it in `onColorChoiceChange`: nothing for `Random`, `hue.degrees` for `Custom`, the `id` for `Fixed`. Restore it with `rememberHueState(savedChoice)`, or `hueState.select(savedChoice)` if it loads later.
+- **Fixed color:** if the app has its own color, use `TabotaboTheme(hue = Hue(210f), darkTheme = …)` or `hue = brandColor.toHue()`, and leave out the color controls. To offer that color next to a random one, add it to `colorOptions` instead. Only the hue is taken, so `primary` is rarely the exact brand color.
 - **System bars:** implement `SystemBarsAppearance` per platform. On Android, flip the light/dark status- and navigation-bar icons from `colors.isDark`. Pass `null` where there's nothing to tint.
 - **Theme values** come from `TabotaboTheme.colors` / `.typography` / `.dimensions` / `.motion`, like `MaterialTheme`. A restyled `MaterialTheme` is installed underneath, so stray M3 components still follow the scheme.
 
@@ -90,7 +90,7 @@ fun App() {
 | Changing value that should pop in | `PopInContent(targetState = value) { Text("$it") }` |
 | Working / thinking label | `Modifier.pulse(active)` |
 | Celebration (a milestone) | `Modifier.celebrate(trigger)` |
-| Settings screen pieces | `AppearanceSetting(…, hueState = hueState)` (combo box + shuffle button on one line), `ShuffleColorsButton(hueState)`, `ShuffleColorsIconButton(hueState)`, `SettingsSection`, `Fact` |
+| Settings screen pieces | `AppearanceSetting(…, hueState = hueState, colorOptions = …, onColorChoiceChange = …)` (appearance, then color: combo box + shuffle button, hue slider), `ColorSetting(hueState)`, `HueSlider(hue, onHueChange)`, `ShuffleColorsButton(hueState)`, `ShuffleColorsIconButton(hueState)`, `SettingsSection`, `Fact` |
 | Custom outlined shape | `Modifier.outlined(color, width, shape)` |
 | Reduced motion | `TabotaboTheme(motion = TabotaboMotion.Reduced)` |
 | Tablet spacing | `TabotaboTheme(dimensions = TabotaboDimensions.default(SizeClass.Expanded))` |
@@ -120,7 +120,7 @@ fun PlanScreen(onBack: () -> Unit, onContinue: () -> Unit, isWeb: Boolean) {
 }
 ```
 
-Every app ships a **Settings** screen with an `AppearanceSetting` (Light / Dark / System, plus the color shuffle via `hueState`) and an **About** section of `Fact`s, each with a plain-language description.
+Every app ships a **Settings** screen with an `AppearanceSetting` (Light / Dark / System, plus the color via `hueState`) and an **About** section of `Fact`s, each with a plain-language description.
 
 ## Gotchas
 

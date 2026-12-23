@@ -16,9 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,10 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.tabotabo.ui.button.ActionStack
 import com.tabotabo.ui.button.PrimaryButton
@@ -42,6 +36,7 @@ import com.tabotabo.ui.color.HueState
 import com.tabotabo.ui.color.TabotaboColors
 import com.tabotabo.ui.color.contrastRatio
 import com.tabotabo.ui.color.tabotaboColors
+import com.tabotabo.ui.settings.HueSlider
 import com.tabotabo.ui.settings.ShuffleColorsButton
 import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.TabotaboComboBox
@@ -107,7 +102,7 @@ internal fun ColorPage(hueState: HueState) {
     val dark = remember(hue) { tabotaboColors(hue, isDark = true) }
     SitePageScaffold(page = SitePage.Color) {
         Paragraph {
-            +"Everything starts from one number: a hue, picked at random on every launch. Each color role is that hue "
+            +"Everything starts from one number: a hue, picked at random on every launch unless the user chooses one. Each color role is that hue "
             +"at a fixed saturation and lightness, and text roles are then adjusted until they are readable. Drag the "
             +"hue to recolor this whole site."
         }
@@ -126,32 +121,17 @@ internal fun ColorPage(hueState: HueState) {
 // ---------------------------------------------------------------- Hue
 
 /** The site's hue as a slider over the color wheel, plus Shuffle. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HueControl(hueState: HueState) {
     val spacing = TabotaboTheme.dimensions.spacing
     val degrees = hueState.hue.degrees
     TabotaboCard(Modifier.fillMaxWidth().padding(top = spacing.l)) {
         Text("h = ${degrees.roundToInt()}°", color = TabotaboTheme.colors.accent, style = TabotaboTheme.typography.titleMedium)
-        Slider(
-            value = degrees,
-            onValueChange = { hueState.hue = Hue(it) },
-            valueRange = 0f..359f,
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Hue" },
-            colors = SliderDefaults.colors(thumbColor = TabotaboTheme.colors.primary),
-            track = { HueTrack() },
-        )
-        Subtitle("Drag to recolor the site. A reload picks a new hue.", maxLines = Int.MAX_VALUE)
+        HueSlider(hue = hueState.hue, onHueChange = { hueState.hue = it })
+        Subtitle("Drag to recolor the site. Your color stays until you shuffle.", maxLines = Int.MAX_VALUE)
         Spacer(Modifier.height(spacing.m))
         ShuffleColorsButton(hueState = hueState, modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth())
     }
-}
-
-/** The slider track: the whole color wheel, so the thumb sits on the hue it picks. */
-@Composable
-private fun HueTrack() {
-    val wheel = remember { (0..12).map { Color.hsl(it * 30f % 360f, 0.85f, 0.5f) } }
-    Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Brush.horizontalGradient(wheel)))
 }
 
 // ---------------------------------------------------------------- Pipeline
@@ -159,7 +139,7 @@ private fun HueTrack() {
 @Composable
 private fun PipelineSection() {
     val steps = listOf(
-        "Pick a hue" to "Random, 0–360°, on every launch. Shuffle moves at least 45° away.",
+        "Pick a hue" to "Random, 0–360°, on every launch, or the one the user chose. Shuffle moves at least 45° away.",
         "Look up the tone" to "Each role has a fixed saturation and lightness for light and for dark.",
         "Build the color" to "hsl(h, S, L): the same hue for every role.",
         "Adjust for contrast" to "Text roles get lighter or darker until they are readable.",

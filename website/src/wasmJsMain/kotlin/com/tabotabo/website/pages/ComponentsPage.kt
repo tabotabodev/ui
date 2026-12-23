@@ -322,11 +322,17 @@ private fun MotionSection() {
 private fun SettingsSection(hueState: HueState, appearance: Appearance, onAppearanceChange: (Appearance) -> Unit) {
     SubSection(title = { FocusedText("Settings") }) {
         Paragraph {
-            +"Every app ships appearance, a color shuffle and an About section. These controls are wired to this site, "
-            +"so go ahead."
+            +"Every app ships appearance, color and an About section. These controls are wired to this site, so go ahead. "
+            +"Color is random by default; the slider makes it the user's own, and your app can add options."
+        }
+        Paragraph {
+            bold("Your app saves the choices.")
+            +" The library tells you what was picked and accepts it back, but never stores it."
         }
         Example(
             code = """
+                val hueState = rememberHueState(savedColor)   // Random if nothing was saved
+
                 AppearanceSetting(
                     options = Appearance.entries,
                     selected = appearance,
@@ -334,7 +340,9 @@ private fun SettingsSection(hueState: HueState, appearance: Appearance, onAppear
                     label = { it.label },
                     title = "Appearance",
                     description = "Pick light or dark, or follow your device.",
-                    hueState = hueState,   // adds the shuffle button
+                    hueState = hueState,                      // adds the color controls
+                    colorOptions = listOf(ColorChoice.Fixed("brand", Hue(27f), "Brand")),
+                    onColorChoiceChange = { save(it) },       // yours to store
                 )
             """,
             apiPath = "com.tabotabo.ui.settings/-appearance-setting.html",

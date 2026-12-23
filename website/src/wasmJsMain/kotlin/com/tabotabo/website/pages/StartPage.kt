@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -90,7 +89,8 @@ private fun InstallSection() {
 private fun ThemeSection() {
     SubSection(title = { UnfocusedText("Wrap your UI in the"); FocusedText("theme") }) {
         Paragraph {
-            +"Your app decides light or dark; the library picks the colors. A new hue is chosen on every launch."
+            +"Your app decides light or dark; the library picks the colors. A new hue is chosen on every launch, unless you pass in one the user chose. Your app "
+            +"saves that choice; the library never does."
         }
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
         CodeHint(

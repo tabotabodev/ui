@@ -5,7 +5,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -13,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.navigation.ExperimentalBrowserHistoryApi
 import androidx.navigation.bindToBrowserNavigation
@@ -20,9 +24,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.tabotabo.ui.color.ColorChoice
+import com.tabotabo.ui.color.Hue
 import com.tabotabo.ui.color.HueState
 import com.tabotabo.ui.color.rememberHueState
 import com.tabotabo.ui.settings.AppearanceSetting
+import com.tabotabo.ui.settings.ColorSettingLabels
 import com.tabotabo.ui.surface.TabotaboDialog
 import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.website.pages.ComponentsPage
@@ -35,8 +42,10 @@ import com.tabotabo.website.pages.principles.MotionPage
 import com.tabotabo.website.pages.principles.PrinciplesPage
 import com.tabotabo.website.pages.principles.SurfacesPage
 import com.tabotabo.website.pages.principles.TextPage
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 
-/** The viewer's appearance choice; persisted per browser, unlike the hue. */
+/** The viewer's appearance choice; persisted per browser. */
 internal enum class Appearance(val label: String, val storageValue: String?) {
     Light("Light", "light"),
     Dark("Dark", "dark"),
@@ -44,6 +53,30 @@ internal enum class Appearance(val label: String, val storageValue: String?) {
 }
 
 private const val APPEARANCE_KEY = "tabotabo-appearance"
+private const val COLOR_KEY = "tabotabo-color"
+
+/** Pause after the last color change before it is saved, so dragging the slider saves once. */
+private const val COLOR_SAVE_DELAY_MILLIS = 300L
+
+/** The site's own color option: the orange of the Tabotabo mascot. */
+private val BrandColor = ColorChoice.Fixed(id = "brand", hue = Hue(27f), label = "Brand")
+
+/** The color choice saved in this browser; random when there is none. The library leaves this to the app. */
+private fun savedColorChoice(): ColorChoice {
+    val saved = storageGet(COLOR_KEY) ?: return ColorChoice.Random
+    if (saved == BrandColor.id) return BrandColor
+    return saved.toFloatOrNull()?.let { ColorChoice.Custom(Hue(it)) } ?: ColorChoice.Random
+}
+
+/** Saves [choice] in this browser: an angle for a custom color, the id of a fixed one, nothing for random. */
+private fun saveColorChoice(choice: ColorChoice) = storageSet(
+    COLOR_KEY,
+    when (choice) {
+        ColorChoice.Random -> null
+        is ColorChoice.Custom -> choice.hue.degrees.toString()
+        is ColorChoice.Fixed -> choice.id
+    },
+)
 
 /** Duration of the fade between pages. */
 private const val PAGE_FADE_MILLIS = 200
@@ -68,8 +101,8 @@ private class Landing(val sitePath: String, val initialPage: SitePage, val initi
 }
 
 /**
- * Website root: a fresh hue on every page load, the viewer's saved appearance, the browser's
- * theme color kept in sync, the phone or wide layout, and one route per page, kept in sync with
+ * Website root: the viewer's saved appearance and color (a fresh hue on every page load unless they
+ * chose one), the browser's theme color kept in sync, the phone or wide layout, and one route per page, kept in sync with
  * the address bar and browser history.
  */
 @OptIn(ExperimentalBrowserHistoryApi::class)
@@ -79,7 +112,7 @@ internal fun WebsiteApp() {
     var appearance by remember {
         mutableStateOf(Appearance.entries.firstOrNull { it.storageValue == storageGet(APPEARANCE_KEY) } ?: Appearance.System)
     }
-    val hueState = rememberHueState()
+    val hueState = rememberHueState(remember { savedColorChoice() })
     var settingsOpen by remember { mutableStateOf(false) }
     val darkTheme = when (appearance) {
         Appearance.Light -> false
@@ -94,6 +127,14 @@ internal fun WebsiteApp() {
     val previewMode = remember { PreviewModeState() }
 
     LaunchedEffect(Unit) { removeLoadingFallback() }
+
+    // Observed instead of saved from the settings' callback, because the Color page changes it too.
+    LaunchedEffect(hueState) {
+        snapshotFlow { hueState.choice }.collectLatest {
+            delay(COLOR_SAVE_DELAY_MILLIS)
+            saveColorChoice(it)
+        }
+    }
 
     // The browser binding builds every address as "<address at bind time> + route path", so the
     // address is reset to the site root first; the binding then restores the landing page's path.
@@ -186,11 +227,14 @@ private fun SettingsDialog(
         onConfirm = onClose,
         title = { FocusedText("Settings") },
     ) {
-        AppearanceControl(appearance, onAppearanceChange, hueState)
+        // Scrolls on short screens, e.g. a phone in landscape, so "Done" stays in view.
+        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+            AppearanceControl(appearance, onAppearanceChange, hueState)
+        }
     }
 }
 
-/** The appearance picker with its color shuffle, shared by the settings dialog and the Components page's settings example. */
+/** The appearance and color picker, shared by the settings dialog and the Components page's settings example. */
 @Composable
 internal fun AppearanceControl(appearance: Appearance, onAppearanceChange: (Appearance) -> Unit, hueState: HueState) {
     AppearanceSetting(
@@ -199,7 +243,9 @@ internal fun AppearanceControl(appearance: Appearance, onAppearanceChange: (Appe
         onSelect = onAppearanceChange,
         label = { it.label },
         title = "Appearance",
-        description = "Pick light or dark, or follow your device. Every visit picks a new color; shuffle for another.",
+        description = "Pick light or dark, or follow your device.",
         hueState = hueState,
+        colorOptions = listOf(BrandColor),
+        colorLabels = ColorSettingLabels(description = "A new color every visit, or one you choose."),
     )
 }
