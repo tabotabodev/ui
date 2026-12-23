@@ -79,8 +79,8 @@ private fun InstallSection() {
         Spacer(Modifier.height(spacing.m))
         CodeHint("""tabotabo-ui = { module = "io.github.tabotabodev:tabotabo-ui", version = "$LIBRARY_VERSION" }""")
         Paragraph {
-            +"It needs Android minSdk 29, Kotlin 2.4 and Compose Multiplatform 1.12. Compose runtime, foundation, UI "
-            +"and Material 3 come with it."
+            +"It needs Android minSdk 29 and compileSdk 37.1, Kotlin 2.5 and Compose Multiplatform 1.13. Compose "
+            +"runtime, foundation, UI and Material 3 come with it."
         }
     }
 }

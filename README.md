@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.tabotabodev:tabotabo-ui:0.3.0")
+            implementation("io.github.tabotabodev:tabotabo-ui:0.3.1")
         }
     }
 }
@@ -45,7 +45,7 @@ kotlin {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.tabotabodev:tabotabo-ui:0.3.0")
+    implementation("io.github.tabotabodev:tabotabo-ui:0.3.1")
 }
 ```
 
@@ -55,7 +55,7 @@ Gradle picks the Android variant automatically.
 
 ```toml
 [libraries]
-tabotabo-ui = { module = "io.github.tabotabodev:tabotabo-ui", version = "0.3.0" }
+tabotabo-ui = { module = "io.github.tabotabodev:tabotabo-ui", version = "0.3.1" }
 ```
 
 ### Requirements
@@ -63,8 +63,9 @@ tabotabo-ui = { module = "io.github.tabotabodev:tabotabo-ui", version = "0.3.0" 
 | | Minimum |
 |---|---|
 | Android `minSdk` | 29 |
-| Kotlin | 2.4 |
-| Compose Multiplatform | 1.12 |
+| Android `compileSdk` | 37.1 |
+| Kotlin | 2.5 |
+| Compose Multiplatform | 1.13 |
 
 The library exposes Compose `runtime`, `foundation`, `ui` and `material3` as `api` dependencies, so you don't need to add them yourself.
 
