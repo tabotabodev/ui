@@ -313,7 +313,7 @@ private fun DerivedSection() {
             headers = listOf("Role", "Formula", "Used for"),
             rows = listOf(
                 listOf("onPrimary", "= background", "Content on a primary fill (rare: buttons are outlined)"),
-                listOf("primaryMuted", "= primary at 16% over surface", "Behind a value that can be changed, as in a combo box"),
+                listOf("primaryMuted", "= primary at 16% over surface", "Behind a value that can be changed, as in a combo box or switch"),
                 listOf("onPrimaryMuted", "= primary, nudged to 4.5:1 on primaryMuted", "That value's text"),
                 listOf("disabled", "= muted at 38% opacity", "Labels and outlines of disabled controls"),
                 listOf("scrim", "= background at 60% opacity", "Behind dialogs and sheets"),

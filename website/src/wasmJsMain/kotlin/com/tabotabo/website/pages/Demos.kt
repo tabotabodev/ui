@@ -44,6 +44,7 @@ import com.tabotabo.ui.surface.TabotaboBottomSheetMultipleOptionSelector
 import com.tabotabo.ui.surface.TabotaboBottomSheetSingleOptionSelector
 import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.TabotaboComboBox
+import com.tabotabo.ui.surface.TabotaboSwitch
 import com.tabotabo.ui.text.EmphasisTextScope
 import com.tabotabo.ui.text.TypewriterText
 import com.tabotabo.ui.text.rememberTypewriterState
@@ -163,6 +164,14 @@ internal fun ComboBoxDemo() {
         UnfocusedText("Pick your")
         FocusedText("toppings")
     }
+}
+
+/** A working switch, and a disabled one. */
+@Composable
+internal fun SwitchDemo() {
+    var sounds by remember { mutableStateOf(true) }
+    TabotaboSwitch(sounds, onCheckedChange = { sounds = it }, trueText = "Sounds on", falseText = "Sounds off")
+    TabotaboSwitch(checked = false, onCheckedChange = {}, enabled = false, falseText = "Unavailable")
 }
 
 /** The bottom sheets [SheetsDemo] can open. */

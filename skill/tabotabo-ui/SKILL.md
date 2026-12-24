@@ -78,6 +78,7 @@ fun App() {
 | Card | `TabotaboCard(highlighted, onClick) { … }` |
 | 2–3 way choice | `SelectablePillRow(options, selected, onSelect, label)` |
 | A setting's value that opens a sheet to change it | `TabotaboComboBox(options, selected, onSelect, label) { title DSL }`; pass a `Set` and `onSelectionChange` for several values; `dismissOnOptionSelection = true` closes on pick |
+| An on/off setting | `TabotaboSwitch(checked, onCheckedChange, trueText = "On", falseText = "Off")`; if the texts don't say what it controls, set `contentDescription` |
 | Small status label ("Beta", "New") | `Tag(text, color)` |
 | Dialog | `TabotaboDialog(onDismissRequest, confirmText, onConfirm, dismissText) { title DSL } { content }` |
 | Sheet that asks for a decision | `TabotaboBottomSheetAlert(onDismissRequest, description, icon, title = { title DSL }) { dismiss -> buttons }` |

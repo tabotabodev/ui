@@ -43,13 +43,14 @@ import com.tabotabo.ui.surface.TabotaboBottomSheetSingleOptionSelector
 import com.tabotabo.ui.surface.TabotaboCard
 import com.tabotabo.ui.surface.TabotaboComboBox
 import com.tabotabo.ui.surface.TabotaboDialog
+import com.tabotabo.ui.surface.TabotaboSwitch
 import com.tabotabo.ui.surface.Tag
 import com.tabotabo.ui.text.Subtitle
 import com.tabotabo.ui.theme.TabotaboTheme
 import com.tabotabo.ui.typography.heroTitle
 
 /** The cards the showcase lists, one per family of components. */
-private enum class ShowcaseItem { Highlight, Choices, ComboBoxes, Sheets, Counter, DistinctColors, Working }
+private enum class ShowcaseItem { Highlight, Choices, ComboBoxes, Switches, Sheets, Counter, DistinctColors, Working }
 
 /** The bottom sheets the sheets card can open. */
 private enum class SheetDemo { Alert, Message, SingleChoice, MultipleChoice }
@@ -91,6 +92,7 @@ internal fun ShowcaseScreen(webLayout: Boolean, onOpenSettings: () -> Unit) {
                 ShowcaseItem.Highlight -> HighlightCard()
                 ShowcaseItem.Choices -> ChoicesCard()
                 ShowcaseItem.ComboBoxes -> ComboBoxesCard()
+                ShowcaseItem.Switches -> SwitchesCard()
                 ShowcaseItem.Sheets -> SheetsCard()
                 ShowcaseItem.Counter -> CounterCard()
                 ShowcaseItem.DistinctColors -> DistinctColorsCard()
@@ -160,6 +162,26 @@ private fun ComboBoxesCard() {
             UnfocusedText("Pick your")
             FocusedText("toppings")
         }
+    }
+}
+
+/** A switch, and a second one that is only enabled while the first is on. */
+@Composable
+private fun SwitchesCard() {
+    var sounds by rememberSaveable { mutableStateOf(true) }
+    var haptics by rememberSaveable { mutableStateOf(false) }
+    TabotaboCard(modifier = Modifier.fillMaxWidth()) {
+        CardHeading(title = "Switches", description = "Tap the text or the power button to toggle.")
+        Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.m))
+        TabotaboSwitch(checked = sounds, onCheckedChange = { sounds = it }, trueText = "Sounds on", falseText = "Sounds off")
+        Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.s))
+        TabotaboSwitch(
+            checked = haptics,
+            onCheckedChange = { haptics = it },
+            enabled = sounds,
+            trueText = "Haptics on",
+            falseText = "Haptics off",
+        )
     }
 }
 

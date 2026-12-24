@@ -1,39 +1,15 @@
 package com.tabotabo.ui.surface
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import com.tabotabo.ui.button.EditIcon
-import com.tabotabo.ui.button.TabotaboButtonDefaults
 import com.tabotabo.ui.button.TabotaboIconButton
-import com.tabotabo.ui.button.matchRowHeight
 import com.tabotabo.ui.text.EmphasisTextScope
-import com.tabotabo.ui.theme.TabotaboTheme
-import com.tabotabo.ui.typography.buttonLabel
-
-/** Alpha of the value's fill in a disabled combo box: faded, but still visible on a card. */
-private const val DISABLED_FILL_ALPHA = 0.5f
 
 /**
  * Shows the current value on a muted primary surface, with an edit button beside it. Tapping either
@@ -141,8 +117,8 @@ public fun <T> TabotaboComboBox(
 }
 
 /**
- * The body of both combo boxes: the [value] in Medium weight and the edit button, always equally tall,
- * and the [sheet] that either one opens. The sheet gets a `close` callback for its `onDismissRequest`.
+ * The body of both combo boxes: a [ValueControl] with an edit button, and the [sheet] that tapping
+ * either part opens. The sheet gets a `close` callback for its `onDismissRequest`.
  */
 @Composable
 private fun ComboBoxLayout(
@@ -152,44 +128,20 @@ private fun ComboBoxLayout(
     modifier: Modifier,
     sheet: @Composable (close: () -> Unit) -> Unit,
 ) {
-    val colors = TabotaboTheme.colors
-    val contentColor = if (enabled) colors.onPrimaryMuted else colors.disabled
     var open by rememberSaveable { mutableStateOf(false) }
 
-    Row(
-        modifier = modifier.fillMaxWidth().height(IntrinsicSize.Min),
-        horizontalArrangement = Arrangement.spacedBy(TabotaboTheme.dimensions.spacing.s),
-    ) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .defaultMinSize(minHeight = TabotaboButtonDefaults.MinHeight)
-                .clip(TabotaboButtonDefaults.Shape)
-                .background(if (enabled) colors.primaryMuted else colors.primaryMuted.copy(alpha = DISABLED_FILL_ALPHA))
-                .clickable(
-                    interactionSource = null,
-                    indication = ripple(color = contentColor),
-                    enabled = enabled,
-                    onClickLabel = editContentDescription,
-                    role = Role.DropdownList,
-                    onClick = { open = true },
-                )
-                .padding(TabotaboButtonDefaults.ContentPadding),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            Text(
-                text = value,
-                color = contentColor,
-                style = TabotaboTheme.typography.buttonLabel.copy(fontWeight = FontWeight.Medium),
-                maxLines = 1,
-                modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-            )
-        }
+    ValueControl(
+        value = value,
+        enabled = enabled,
+        role = Role.DropdownList,
+        onClick = { open = true },
+        modifier = modifier,
+        onClickLabel = editContentDescription,
+    ) { buttonModifier ->
         TabotaboIconButton(
             onClick = { open = true },
             contentDescription = editContentDescription,
-            modifier = Modifier.matchRowHeight(),
+            modifier = buttonModifier,
             enabled = enabled,
         ) { EditIcon() }
     }

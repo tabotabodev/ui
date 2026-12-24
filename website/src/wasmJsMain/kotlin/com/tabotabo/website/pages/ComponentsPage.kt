@@ -52,6 +52,7 @@ internal fun ComponentsPage(hueState: HueState, appearance: Appearance, onAppear
         DialogsSection()
         SheetsSection()
         ComboBoxSection()
+        SwitchSection()
         ScreenLayoutsSection()
         MotionSection()
         SettingsSection(hueState, appearance, onAppearanceChange)
@@ -262,6 +263,30 @@ private fun ComboBoxSection() {
             apiPath = "com.tabotabo.ui.surface/-tabotabo-combo-box.html",
         ) {
             ComboBoxDemo()
+        }
+    }
+}
+
+@Composable
+private fun SwitchSection() {
+    SubSection(title = { FocusedText("Switches") }) {
+        Paragraph {
+            +"An on/off setting that looks like a combo box, with a power button. Tap either part to toggle it; the text "
+            +"follows the state. "
+            link("Switch rules", SitePage.Surfaces)
+        }
+        Example(
+            code = """
+                TabotaboSwitch(
+                    checked = sounds,
+                    onCheckedChange = { sounds = it },
+                    trueText = "Sounds on",            // default: "On"
+                    falseText = "Sounds off",          // default: "Off"
+                )
+            """,
+            apiPath = "com.tabotabo.ui.surface/-tabotabo-switch.html",
+        ) {
+            SwitchDemo()
         }
     }
 }

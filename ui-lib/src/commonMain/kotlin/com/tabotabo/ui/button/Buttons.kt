@@ -238,6 +238,7 @@ public fun SecondaryButton(
  * button, so the two line up side by side. For an icon without an outline, see [IconAction].
  *
  * @param contentDescription What the button does, for accessibility services.
+ * @param borderWidth Outline width.
  * @param icon Usually 24dp; tinted through `LocalContentColor`.
  */
 @Composable
@@ -247,6 +248,7 @@ public fun TabotaboIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     colors: TabotaboButtonColors = TabotaboButtonDefaults.secondaryColors(),
+    borderWidth: Dp = TabotaboButtonDefaults.BorderWidth,
     icon: @Composable () -> Unit,
 ) {
     // Stays round inside an ActionStack, which otherwise stretches buttons to its full width.
@@ -259,7 +261,7 @@ public fun TabotaboIconButton(
             enabled = enabled,
             colors = colors,
             shape = TabotaboButtonDefaults.Shape,
-            borderWidth = TabotaboButtonDefaults.BorderWidth,
+            borderWidth = borderWidth,
             contentPadding = IconButtonPadding,
             interactionSource = null,
         ) { icon() }

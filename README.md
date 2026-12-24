@@ -127,7 +127,7 @@ Packages live under `com.tabotabo.ui`.
 
 ### Color: `color`
 
-All roles come from one hue, and every text role is nudged until it meets WCAG 4.5:1 contrast against both the background and the surface. `outline` is a soft, decorative border for cards, dialogs and tags. `outlineStrong` is nudged to 3:1 and borders interactive controls (secondary buttons, unselected pills). `primaryMuted` is a thin wash of primary behind a combo box's value, and `onPrimaryMuted` is primary nudged to 4.5:1 on it.
+All roles come from one hue, and every text role is nudged until it meets WCAG 4.5:1 contrast against both the background and the surface. `outline` is a soft, decorative border for cards, dialogs and tags. `outlineStrong` is nudged to 3:1 and borders interactive controls (secondary buttons, unselected pills). `primaryMuted` is a thin wash of primary behind the value of a combo box or switch, and `onPrimaryMuted` is primary nudged to 4.5:1 on it.
 
 ```kotlin
 val colors = tabotaboColors(Hue(210f), isDark = true)
@@ -312,6 +312,17 @@ TabotaboComboBox(                                   // several values: pass a Se
     onSelectionChange = { chosen = it },
     label = { it.name },
 ) { UnfocusedText("Pick your"); FocusedText("toppings") }
+```
+
+A switch looks the same, with a power button instead of the edit button and no sheet: tapping either part toggles it. While on, the button's outline and icon turn primary.
+
+```kotlin
+TabotaboSwitch(
+    checked = sounds,
+    onCheckedChange = { sounds = it },
+    trueText = "Sounds on",                         // default "On"
+    falseText = "Sounds off",                       // default "Off"
+)
 ```
 
 ### Layout: `layout`

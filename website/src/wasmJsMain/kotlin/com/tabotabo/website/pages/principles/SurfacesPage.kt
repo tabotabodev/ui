@@ -41,6 +41,7 @@ import com.tabotabo.website.ThemePreview
 import com.tabotabo.website.pages.ComboBoxDemo
 import com.tabotabo.website.pages.InfoIcon
 import com.tabotabo.website.pages.SheetsDemo
+import com.tabotabo.website.pages.SwitchDemo
 
 /**
  * Surfaces: the rules behind cards, buttons, pills, tags and dialogs (which color, width and
@@ -62,6 +63,7 @@ internal fun SurfacesPage(hueState: HueState) {
         DialogsSection(hueState)
         SheetsSection(hueState)
         ComboBoxSection(hueState)
+        SwitchSection(hueState)
         CornersSection()
         InteractionSection()
         Spacer(Modifier.height(TabotaboTheme.dimensions.spacing.xl))
@@ -282,6 +284,29 @@ private fun ComboBoxSection(hueState: HueState) {
     }
 }
 
+// ---------------------------------------------------------------- Switch
+
+@Composable
+private fun SwitchSection(hueState: HueState) {
+    SubSection(title = { FocusedText("Switches") }) {
+        Paragraph {
+            +"A switch is a combo box with only two values, so it needs no sheet: tapping either part toggles it. The text "
+            +"says which state it is in, so color is never the only sign."
+        }
+        SpecTable(
+            headers = listOf("Part", "Style"),
+            rows = listOf(
+                listOf("Text", "as a combo box's value, in both states"),
+                listOf("Power button, off", "outlineStrong 1dp, accent icon"),
+                listOf("Power button, on", "primary outline 2dp, primary icon"),
+                listOf("Disabled", "faded fill; text, outline and icon in disabled"),
+            ),
+            weights = listOf(1f, 2f),
+        )
+        ThemePreview(hueState) { SwitchDemo() }
+    }
+}
+
 // ---------------------------------------------------------------- Corners
 
 @Composable
@@ -294,7 +319,7 @@ private fun CornersSection() {
         SpecTable(
             headers = listOf("Token", "Default", "Used by"),
             rows = listOf(
-                listOf("buttonCorner", "32dp", "Buttons, options, combo boxes, dialog actions"),
+                listOf("buttonCorner", "32dp", "Buttons, options, combo boxes, switches, dialog actions"),
                 listOf("cardCorner", "16dp", "Cards, dialogs, the top of bottom sheets"),
                 listOf("None", "Fully round", "Pills, tags, icon actions"),
             ),
