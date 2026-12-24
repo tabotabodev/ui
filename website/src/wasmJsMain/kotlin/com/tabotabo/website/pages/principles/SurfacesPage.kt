@@ -271,7 +271,7 @@ private fun ComboBoxSection(hueState: HueState) {
         SpecTable(
             headers = listOf("Part", "Style"),
             rows = listOf(
-                listOf("Value", "primaryMuted fill, onPrimaryMuted Bold label, takes the free width"),
+                listOf("Value", "primaryMuted fill, onPrimaryMuted Medium label, takes the free width"),
                 listOf("Edit button", "round, outlineStrong 1dp, as tall as the value"),
                 listOf("Gap", "8dp"),
                 listOf("Sheet", "the options, with a close button unless a pick closes it"),

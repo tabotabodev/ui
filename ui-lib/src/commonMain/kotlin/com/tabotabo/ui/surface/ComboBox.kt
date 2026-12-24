@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import com.tabotabo.ui.button.EditIcon
 import com.tabotabo.ui.button.TabotaboButtonDefaults
 import com.tabotabo.ui.button.TabotaboIconButton
@@ -140,8 +141,8 @@ public fun <T> TabotaboComboBox(
 }
 
 /**
- * The body of both combo boxes: the [value] and the edit button, always equally tall, and the [sheet]
- * that either one opens. The sheet gets a `close` callback for its `onDismissRequest`.
+ * The body of both combo boxes: the [value] in Medium weight and the edit button, always equally tall,
+ * and the [sheet] that either one opens. The sheet gets a `close` callback for its `onDismissRequest`.
  */
 @Composable
 private fun ComboBoxLayout(
@@ -180,7 +181,7 @@ private fun ComboBoxLayout(
             Text(
                 text = value,
                 color = contentColor,
-                style = TabotaboTheme.typography.buttonLabel,
+                style = TabotaboTheme.typography.buttonLabel.copy(fontWeight = FontWeight.Medium),
                 maxLines = 1,
                 modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
             )

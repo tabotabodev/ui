@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -15,7 +16,10 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.height
 import com.tabotabo.ui.TestTheme
 import kotlin.test.Test
@@ -100,6 +104,18 @@ class ComboBoxTest {
         val value = valueNode().getUnclippedBoundsInRoot()
         val edit = onNodeWithContentDescription("Edit").getUnclippedBoundsInRoot()
         assertEquals(value.height.value, edit.height.value, 0.5f)
+    }
+
+    @Test
+    fun valueIsMediumWeight() = runComposeUiTest {
+        setContent {
+            TestTheme {
+                TabotaboComboBox(options = Sizes, selected = "Small", onSelect = {}, label = { it }) { FocusedText("Pick a size") }
+            }
+        }
+        val layouts = mutableListOf<TextLayoutResult>()
+        valueNode().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertEquals(FontWeight.Medium, layouts.single().layoutInput.style.fontWeight)
     }
 
     @Test

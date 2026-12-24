@@ -107,7 +107,7 @@ private fun WeightsSection() {
     val weights = listOf(
         Triple(FontWeight.Light, "Light 300", "The plain words of every title and headline"),
         Triple(FontWeight.Normal, "Regular 400", "Body text, captions, subtitles"),
-        Triple(FontWeight.Medium, "Medium 500", "Titles of title / value facts"),
+        Triple(FontWeight.Medium, "Medium 500", "Titles of title / value facts, combo box values"),
         Triple(FontWeight.Bold, "Bold 700", "Key phrases, labels, buttons"),
         Triple(FontWeight.Black, "Black 900", "Rare marks meant to read at a glance"),
     )
